@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.1 (2026-12-29)
+
+### Fixed
+
+- **Permissions of a new `config.php`:** `install.php` now gives the file to the owner of the website folder with the group `root` and the mode 640. Before, it used the group of the folder, so all websites of the same client could read the password. If the existing files of the website belonged to `root`, the new `config.php` did too, and PHP could not read it.
+- `install.php` warns you if every user of the server can read an existing `config.php`, and prints the command that changes this. It does not change the file itself.
+
 ## 1.5.0 (2026-12-29)
 
 ### Added

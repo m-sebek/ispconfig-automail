@@ -171,7 +171,7 @@ Run the installer again, now with the document root of the new site:
 php install.php --website=/var/www/autoconfig.example.com/web
 ```
 
-It installs the files from `website/` and creates `config.php`. An existing `config.php` or `index.html` is never replaced. If the website runs on a different server than the ISPConfig interface, copy the files from `website/` yourself and rename `htaccess` to `.htaccess`. nginx does not use this file.
+It installs the files from `website/` and creates `config.php`. An existing `config.php` or `index.html` is never replaced. If the website runs on a different server than the ISPConfig interface, copy the files from `website/` yourself, rename `htaccess` to `.htaccess` (nginx does not use this file), and set the permissions of `config.php` as described below.
 
 Then edit `config.php`:
 
@@ -192,7 +192,13 @@ $conf['verify_tls'] = true;   // always check the certificate
 $conf['verify_tls'] = false;  // never check it, for example with a self-signed certificate
 ```
 
-`config.php` contains a password, so make sure other users of the server cannot read it, and never commit it to a public repository.
+`config.php` contains a password, so only the user that runs PHP for this website should be able to read it. The installer creates the file this way. It never changes an existing file, but it warns you if every user of the server can read it. To set the permissions yourself, use the owner of the document root, for example `web1`:
+
+```bash
+chown web1:root config.php && chmod 640 config.php
+```
+
+If PHP runs inside Apache (*Mod-PHP*), use the group `www-data` instead of `root`. Never commit the file to a public repository.
 
 ## Settings and ports
 
@@ -368,6 +374,7 @@ Use the client ID `0` to create the record as the administrator.
 | `no data`, and the log says `Could not connect to host` | The server or port in `remote_uri` is wrong or blocked, or its certificate is self-signed, expired or issued for a different name. For the certificate, use the right name or see `verify_tls` in [step 7](#7-install-the-website-files). |
 | `unknown mode` | The host name does not start with `autoconfig.` or `autodiscover.`. |
 | An HTML page instead of XML | The request has no e-mail address, or it reached the start page `index.html`. |
+| HTTP 500 for `config-v1.1.xml`, and the log says `Failed opening required 'config.php'` | The user that runs PHP cannot read `config.php`, see [step 7](#7-install-the-website-files). |
 | HTTP 500 for every page, and the log says `Invalid command 'Deny'` | The `.htaccess` is from version 1.4.0 or older. Replace it with [`website/htaccess`](website/htaccess). |
 | 404 for `config-v1.1.xml` or `autodiscover.xml` | The rewrite rules are not active: `.htaccess` is missing or still named `htaccess`, `mod_rewrite` is off, or the nginx directives are missing. |
 | *No answer* for all domains in the DNS status | A firewall blocks outgoing DNS from the ISPConfig server. |
