@@ -48,7 +48,7 @@ class remoting_automail extends remoting {
 		return $data;
 	}
     
-	public function automail_add($session_id, $params) {
+	public function automail_add($session_id, $client_id, $params) {
 		global $app;
 
 		if(!$this->checkPerm($session_id, 'automail')) {
@@ -56,7 +56,7 @@ class remoting_automail extends remoting {
 			return false;
 		}
 
-        return $this->insertQuery('../automail/form/automail.tform.php', $params);
+		return $this->insertQuery('../automail/form/automail.tform.php', $client_id, $params);
 	}
 
 }

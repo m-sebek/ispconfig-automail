@@ -5,6 +5,7 @@ $module['template'] = 'module.tpl.htm';
 $module['startpage'] = 'automail/automail_list.php';
 $module['tab_width'] = '';
 $module['order'] = '50';
+$module['icon'] = 'icon icon-mailuser';
 
 $items = array();
 $items[] = array( 

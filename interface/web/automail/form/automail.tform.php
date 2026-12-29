@@ -90,24 +90,24 @@ $form['tabs']['server'] = array(
         'imap_port' => array(
             'datatype' => 'VARCHAR',
             'formtype' => 'TEXT',
-            'default' => '143',
-            'validators' => array(0 => array('type' => 'ISINT')),
-            'value' => '143',
+            'default' => '993',
+            'validators' => array(0 => array('type' => 'ISINT', 'errmsg' => 'port_error_isint')),
+            'value' => '993',
             'width' => '15'
         ),
         'pop3_port' => array(
             'datatype' => 'VARCHAR',
             'formtype' => 'TEXT',
-            'default' => '110',
-            'validators' => array(0 => array('type' => 'ISINT')),
-            'value' => '110',
+            'default' => '995',
+            'validators' => array(0 => array('type' => 'ISINT', 'errmsg' => 'port_error_isint')),
+            'value' => '995',
             'width' => '15'
         ),
         'smtp_port' => array(
             'datatype' => 'VARCHAR',
             'formtype' => 'TEXT',
             'default' => '587',
-            'validators' => array(0 => array('type' => 'ISINT')),
+            'validators' => array(0 => array('type' => 'ISINT', 'errmsg' => 'port_error_isint')),
             'value' => '587',
             'width' => '15'
         ),

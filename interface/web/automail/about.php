@@ -28,7 +28,7 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
 EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
-$version = '1.3';
+$version = '1.4.0';
 
 require_once '../../lib/config.inc.php';
 require_once '../../lib/app.inc.php';
@@ -41,12 +41,12 @@ $app->tpl->newTemplate('form.tpl.htm');
 $app->tpl->setInclude('content_tpl', 'templates/about.htm');
 
 $lng_file = 'lib/lang/'.$_SESSION['s']['language'].'_automail_about.lng';
+if(!file_exists($lng_file)) $lng_file = 'lib/lang/en_automail_about.lng';
 include $lng_file;
 $app->tpl->setVar($wb);
 $app->tpl->setVar('version', $version);
-
-$dns_version=@dns_get_record('ispconfig-automailer.schaal-it.net', DNS_TXT)[0]['entries'][0];
-if(isset($dns_version) && version_compare($dns_version, $version)) $app->tpl->setVar('latest', $dns_version);
+$app->tpl->setVar('support_url', 'https://github.com/m-sebek/ispconfig-automail');
+$app->tpl->setVar('original_url', 'https://schaal-it.com/ispconfig-automail');
 
 $app->tpl_defaults();
 $app->tpl->pparse();
