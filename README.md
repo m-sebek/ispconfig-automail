@@ -5,7 +5,7 @@ Automatic mail account setup for domains hosted on an [ISPConfig](https://www.is
 - **Autoconfig** for Thunderbird and other clients that use the same format
 - **Autodiscover** for Outlook (IMAP/POP3/SMTP accounts only, not Exchange)
 
-This is a modified copy of [ISPConfig Automail 1.3](https://schaal-it.com/ispconfig-automail) by Florian Schaal, schaal @it UG. It fixes the answers sent to Outlook, adds SMTP on port 465 for Thunderbird, and removes the deprecation messages on PHP 8. See [CHANGELOG.md](CHANGELOG.md) for details. This copy is not maintained or endorsed by schaal @it or by the ISPConfig project.
+This is a modified copy of [ISPConfig Automail 1.3](https://schaal-it.com/ispconfig-automail) by Florian Schaal, schaal @it UG. It fixes the answers for Outlook and Thunderbird, makes the module work with current ISPConfig versions and PHP 8, and adds translations. See [CHANGELOG.md](CHANGELOG.md) for details. This copy is not maintained or endorsed by schaal @it or by the ISPConfig project.
 
 ## Contents
 
@@ -14,18 +14,20 @@ This is a modified copy of [ISPConfig Automail 1.3](https://schaal-it.com/ispcon
 - [Installation](#installation)
 - [Settings and ports](#settings-and-ports)
 - [Testing](#testing)
+- [Remote API](#remote-api)
 - [Troubleshooting](#troubleshooting)
-- [Upgrading from the original package](#upgrading-from-the-original-package)
+- [Upgrading](#upgrading)
 - [Uninstalling](#uninstalling)
 - [Known limitations](#known-limitations)
 - [Repository layout](#repository-layout)
+- [Development](#development)
 - [Licence](#licence)
 
 ## How it works
 
 The package has two parts:
 
-1. **An ISPConfig module** (`interface/`). It adds an *Automail* tab where the administrator enters the mail settings for each mail server. They are stored in the table `mail_config`. It also adds the remote API function `automail_get`.
+1. **An ISPConfig module** (`interface/`). It adds an *Automail* tab where the administrator enters the mail settings for each mail server. They are stored in the table `mail_config`. It also adds [remote API functions](#remote-api).
 2. **A small website** (`website/`). Mail clients send their requests to it. It looks up the settings through the ISPConfig remote API and returns them as XML.
 
 ```
@@ -67,7 +69,7 @@ cd ispconfig-automail
 php install.php
 ```
 
-The script copies `interface/` to `/usr/local/ispconfig` and creates the table `mail_config` if it does not exist.
+The script creates the table `mail_config` if it does not exist, and copies `interface/` to `/usr/local/ispconfig`. If something fails, it stops with an error message.
 
 ### 2. Enable the module
 
@@ -87,13 +89,13 @@ The remote API must be enabled: `remote_api_allowed=yes` in `/usr/local/ispconfi
 
 ### 4. Enter the mail server settings
 
-In the *Automail* tab, add one record for each mail server. These values work with both Thunderbird and Outlook:
+In the *Automail* tab, add one record for each mail server. Recommended values:
 
 | Field | Value |
 |---|---|
 | Mailserver | the server from the list |
 | Provider-ID | a unique ID, for example `example.com` |
-| Display Name | a name for your service, without the character `&` |
+| Display Name | a name for your service |
 | Hostname IMAP/POP3 | `mail.example.com` |
 | Hostname SMTP | `mail.example.com` |
 | IMAP Port | `993` |
@@ -102,8 +104,6 @@ In the *Automail* tab, add one record for each mail server. These values work wi
 | SSL IMAP/POP3 | on |
 | SSL SMTP | on |
 | Active | on |
-
-> **Change the default IMAP and POP3 ports.** The form offers 143 and 110. With these ports and SSL on, Outlook tries direct TLS on a port that expects STARTTLS, and the connection fails.
 
 The host names must match the certificate of your mail server.
 
@@ -172,36 +172,41 @@ $conf['remote_password'] = 'the password from step 3';
 ?>
 ```
 
-If the ISPConfig interface runs on a different server, use its name instead of `localhost`, for example `https://ispconfig.example.com:8080/remote/`. Keep the slash at the end. The file contains a password, so make sure other users of the server cannot read it, and never commit it to a public repository.
+If the ISPConfig interface runs on a different server, use its name instead of `localhost`, for example `https://ispconfig.example.com:8080/remote/`. Keep the slash at the end.
+
+The website checks the TLS certificate of `remote_uri`, except on `localhost`, `127.0.0.1` and `[::1]`, because the certificate of ISPConfig is not issued for these names. To change this, add one of these lines:
+
+```php
+$conf['verify_tls'] = true;   // always check the certificate
+$conf['verify_tls'] = false;  // never check it, for example with a self-signed certificate
+```
+
+`config.php` contains a password, so make sure other users of the server cannot read it, and never commit it to a public repository.
 
 ## Settings and ports
 
-What the clients receive for each combination:
-
-**Thunderbird (Autoconfig)**
+The port decides how the connection is encrypted:
 
 | Protocol | Port | SSL on | SSL off |
 |---|---|---|---|
-| IMAP | 993 | `SSL` | `plain` |
-| IMAP | other | `STARTTLS` | `plain` |
-| POP3 | 995 | `SSL` | `plain` |
-| POP3 | other | `STARTTLS` | `plain` |
-| SMTP | 465 | `SSL` | `plain` |
-| SMTP | other | `STARTTLS` | `plain` |
+| IMAP | 993 | direct TLS | no encryption |
+| POP3 | 995 | direct TLS | no encryption |
+| SMTP | 465 | direct TLS | no encryption |
+| all | any other | STARTTLS | no encryption |
 
-**Outlook (Autodiscover)**
+In the XML, this is written as:
 
-| Protocol | Port | SSL on | SSL off |
-|---|---|---|---|
-| IMAP, POP3 | any | `SSL=on` (direct TLS) | `SSL=off` |
-| SMTP | 587 | `SSL=off`, `Encryption=TLS` (STARTTLS) | the same |
-| SMTP | other | `SSL=on` (direct TLS) | `SSL=off` |
+| | Thunderbird (Autoconfig) | Outlook (Autodiscover) |
+|---|---|---|
+| direct TLS | `<socketType>SSL</socketType>` | `<SSL>on</SSL>` |
+| STARTTLS | `<socketType>STARTTLS</socketType>` | `<SSL>off</SSL>` and `<Encryption>TLS</Encryption>` |
+| no encryption | `<socketType>plain</socketType>` | `<SSL>off</SSL>` |
 
 More details:
 
 - **To leave out a protocol, set its port to `0`.** For example, POP3 port `0` offers only IMAP and SMTP.
 - The user name is always the full e-mail address, which is the usual ISPConfig setup.
-- Clients are told to use normal password authentication. The connection should therefore always be encrypted.
+- Clients are told to use normal password authentication, so keep SSL on.
 - Use one record per mail server. If a server has more active records, only one of them is used.
 
 ## Testing
@@ -276,30 +281,65 @@ dig +short SRV _autodiscover._tcp.client.com
 curl -o /dev/null -w "%{http_code}\n" http://autoconfig.example.com/config.php
 ```
 
+## Remote API
+
+A remote user with the permission *Automail functions* can call:
+
+| Function | Result |
+|---|---|
+| `automail_get($session_id, $domain)` | the active settings for a mail domain as an array, or the text `no data found` |
+| `automail_add($session_id, $client_id, $params)` | adds a record and returns its ID |
+
+Example:
+
+```php
+$session_id = $client->login('automail', 'password');
+$id = $client->automail_add($session_id, 0, array(
+    'server_id'      => 1,
+    'email_provider' => 'example.com',
+    'display_name'   => 'Example Mail',
+    'in_hostname'    => 'mail.example.com',
+    'out_hostname'   => 'mail.example.com',
+    'imap_port'      => 993,
+    'pop3_port'      => 995,
+    'smtp_port'      => 465,
+    'use_ssl_in'     => 'y',
+    'use_ssl_out'    => 'y',
+    'active'         => 'y',
+));
+$client->logout($session_id);
+```
+
+Use the client ID `0` to create the record as the administrator.
+
 ## Troubleshooting
 
 | Problem | Likely cause |
 |---|---|
-| `no data` | The domain is not a mail domain in ISPConfig, its mail server has no active Automail record, or the remote API call failed. Check `config.php`, the permissions of the remote user and its allowed IP addresses. Without remote access, only `localhost` works in `remote_uri` (see step 3). |
-| `unknown mode` | The host name does not start with lowercase `autoconfig.` or `autodiscover.`. |
+| `no data` | The domain is not a mail domain in ISPConfig, its mail server has no active Automail record, or the remote API call failed. A failed call writes a line with `Automail:` and the reason to the PHP error log. Check `config.php`, the permissions of the remote user and its allowed IP addresses. Without remote access, only `localhost` works in `remote_uri` (see step 3). |
+| `no data`, and the log says `Could not connect to host` | The server or port in `remote_uri` is wrong or blocked, or its certificate is self-signed, expired or issued for a different name. For the certificate, use the right name or see `verify_tls` in [step 7](#7-upload-the-website-files). |
+| `unknown mode` | The host name does not start with `autoconfig.` or `autodiscover.`. |
 | An HTML page instead of XML | The request has no e-mail address, or it reached the start page `index.html`. |
 | 404 for `config-v1.1.xml` or `autodiscover.xml` | The rewrite rules are not active: `.htaccess` is missing or still named `htaccess`, `mod_rewrite` is off, or the nginx directives are missing. |
 | HTTP 500, `Class "SoapClient" not found` in the log | The PHP extension `soap` is missing. |
-| Thunderbird works, Outlook cannot connect | IMAP or POP3 is set to port 143 or 110. Use 993 and 995. |
+| The client finds the settings, but cannot connect | The mail server does not offer the encryption that belongs to the port, see [Settings and ports](#settings-and-ports). |
 | Outlook does not find the settings | The SRV record is missing or has a wrong port (it must be 443), or `autodiscover.example.com` is not in the certificate. |
-| Warnings before the XML | `display_errors` is on. Turn it off for this website. |
+| PHP messages before the XML | `display_errors` is on. Turn it off for this website. |
 
 To see the request, the API answer and the result, set `$debug = true` in `autoconfig.inc.php`. The script then writes to `output.log` in its folder, if PHP can write there. The file contains e-mail addresses and API session IDs and can be downloaded from the web, so turn debugging off and delete the file when you finish.
 
-## Upgrading from the original package
+## Upgrading
 
-The ISPConfig module is the same as in the original package 1.3. Only one file is different:
+This works for the original package 1.3 and for older versions of this repository. Your settings and your `config.php` stay as they are.
 
-1. Back up `autoconfig.inc.php` on your Automail website.
-2. Replace it with [`website/autoconfig.inc.php`](website/autoconfig.inc.php) from this repository.
-3. In the *Automail* tab, change the IMAP and POP3 ports to `993` and `995`, if your records still use 143 and 110.
+1. Get the new version and run `php install.php` as root, as in [step 1](#1-install-the-ispconfig-module). If you already have the repository, run `git pull` first.
+2. Back up `autoconfig.inc.php` on your Automail website and replace it with the new [`website/autoconfig.inc.php`](website/autoconfig.inc.php).
+3. If `remote_uri` in `config.php` points to another server or uses a public host name, that name must now have a valid certificate. Otherwise, set [`verify_tls`](#7-upload-the-website-files).
+4. Run the commands from [Testing](#testing).
 
-Your `config.php` and your settings stay as they are. Installing the original package again would remove the fixes.
+Records with IMAP port 143 or POP3 port 110 now work with Outlook too, but direct TLS on 993 and 995 is recommended.
+
+Installing the original package again would remove the fixes.
 
 ## Uninstalling
 
@@ -320,14 +360,9 @@ DROP TABLE mail_config;
 
 ## Known limitations
 
-These come from the original code and are not changed here:
-
-- The website **does not verify the TLS certificate** of the ISPConfig remote API. This is not a problem when both run on the same server. Otherwise, use a trusted network between them.
-- The remote function `automail_add` does not pass the client ID that the ISPConfig API needs, so it is not expected to work. Add records in the *Automail* tab.
-- The character `&` in *Display Name* results in an empty name.
-- With SMTP port 587, Outlook is always told to use STARTTLS, even if *SSL SMTP* is off.
-- Except for German, all language files contain English texts.
-- The *Info* page of the module looks up the latest version of the **original** package with a DNS query to `schaal-it.net`.
+- There is one set of settings per mail server. All domains on that server get the same answer.
+- STARTTLS for IMAP and POP3 in Outlook follows the [Microsoft specification](https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxdscli/38864ab9-2b31-4b6e-ba28-7844e22e17f6), but it has not been tested with Outlook itself.
+- Most translations have not been checked by native speakers. Corrections are welcome.
 
 ## Repository layout
 
@@ -336,11 +371,19 @@ These come from the original code and are not changed here:
 | `install.php` | installs the ISPConfig module and creates the table |
 | `interface/` | the ISPConfig module and the remote API functions |
 | `sql/automail_db.sql` | definition of the table `mail_config` |
-| `sql/lib/`, `sql/incremental/` | leftovers from the original package; nothing uses them, and `mysql.lib.php` does not load on PHP 8 |
 | `website/` | the website that answers the mail clients |
 | `website/config.php` | access to the remote API (example values) |
+| `tests/` | tests of the website |
 
-The first commit is the unmodified original package, so `git log -p website/autoconfig.inc.php` shows every change to the code.
+The first commit is the unmodified original package, so `git log -p` shows every change to the code.
+
+## Development
+
+The tests start the website with a stand-in for the ISPConfig remote API, so they do not need ISPConfig. They need Linux and the PHP extensions `soap`, `dom` and `openssl`:
+
+```bash
+php tests/run.php
+```
 
 ## Licence
 

@@ -1,19 +1,46 @@
 # Changelog
 
-All changes are relative to the original ISPConfig Automail 1.3 by schaal @it (package of 2021-03-02).
+## 1.4.0 (2026-12-29)
 
-## 2026-12-29
+### Fixed: website
 
-First public version of this copy. All code changes are in `website/autoconfig.inc.php`.
+- **Outlook with STARTTLS:** IMAP and POP3 on ports other than 993 and 995 are now announced with STARTTLS. Before, Outlook was told to use direct TLS there, for example on ports 143 and 110, and could not connect. SMTP follows the same rule on all ports, not only on 587.
+- **Outlook with SSL turned off:** SMTP on port 587 no longer asks for TLS when *SSL SMTP* is off.
+- **Special characters:** `&` in *Display Name* no longer results in an empty name.
+- **Requests without an address** show the start page without PHP warnings.
+- **Host names** are recognised in capital letters too.
 
-### Fixed
+### Fixed: ISPConfig module
 
-- **Autodiscover: `SPA` is now `off`.** The original told Outlook to use Secure Password Authentication (NTLM). Mail servers that offer only `PLAIN` and `LOGIN` reject it.
-- **Autodiscover: `DomainRequired` is now `off`.** The user name is the full e-mail address, so no separate domain is needed.
-- **Autoconfig: SMTP on port 465 is now announced as `SSL`.** The original always sent `STARTTLS`, which does not work on this port.
-- **PHP 8.1 and newer: no more deprecation messages.** XML elements without a value are now created with an empty string instead of `null`.
+- **Deleting a record** works again. Current ISPConfig versions refused it with "CSRF attempt blocked".
+- **The remote function `automail_add`** works. It now has the parameters `$session_id, $client_id, $params`, like other ISPConfig functions. Before, every call failed.
+- **The server filter** in the list works.
+- **Error messages** in the form are shown as text instead of internal names such as `provider_error_regex`, and a port that is not a number is reported.
 
-### Documentation
+### Changed
 
-- New `README.md`, which replaces the original `README.TXT`.
-- The documentation recommends IMAP port 993 and POP3 port 995. With the default ports 143 and 110, the answer for Outlook does not work.
+- **The TLS certificate of the remote API is now checked**, except on `localhost`, `127.0.0.1` and `[::1]`. If you use a self-signed certificate with another name, set `$conf['verify_tls'] = false;` in `config.php`.
+- Failed calls of the remote API are written to the PHP error log.
+- New records start with the ports 993 (IMAP) and 995 (POP3) instead of 143 and 110. Existing records do not change.
+- The module is translated into all 27 languages of ISPConfig. Before, all files except the German ones contained English texts.
+- The *Info* page links to this repository and to the original. It no longer looks up the version of the original package with a DNS query.
+- `install.php` checks each step and stops with an error message. Before, it reported success even if the database step had failed.
+- The module has an icon in the menu.
+
+### Added
+
+- Tests of the website in `tests/`.
+
+### Removed
+
+- `sql/lib/` and `sql/incremental/`, which nothing used.
+
+## 1.3 with fixes (2026-12-29)
+
+First public version of this copy, based on the original ISPConfig Automail 1.3 by schaal @it (package of 2021-03-02).
+
+- **Autodiscover: `SPA` is `off`.** The original told Outlook to use Secure Password Authentication (NTLM). Mail servers that offer only `PLAIN` and `LOGIN` reject it.
+- **Autodiscover: `DomainRequired` is `off`.** The user name is the full e-mail address, so no separate domain is needed.
+- **Autoconfig: SMTP on port 465 is announced as `SSL`.** The original always sent `STARTTLS`, which does not work on this port.
+- **PHP 8.1 and newer:** no more deprecation messages.
+- New English documentation, which replaces the original `README.TXT`.
