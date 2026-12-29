@@ -336,6 +336,7 @@ These come from the original code and are not changed here:
 | `install.php` | installs the ISPConfig module and creates the table |
 | `interface/` | the ISPConfig module and the remote API functions |
 | `sql/automail_db.sql` | definition of the table `mail_config` |
+| `sql/lib/`, `sql/incremental/` | leftovers from the original package; nothing uses them, and `mysql.lib.php` does not load on PHP 8 |
 | `website/` | the website that answers the mail clients |
 | `website/config.php` | access to the remote API (example values) |
 
