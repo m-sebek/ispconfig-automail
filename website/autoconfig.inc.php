@@ -65,21 +65,23 @@ class autoconfig {
     }
 
     private function prepareDataForAutoConfig() {
-        $this->domain = explode('@', urldecode($_GET['emailaddress']))[1];
-        if (empty($this->domain)) $this->displayDefaultPage();
+        $address = isset($_GET['emailaddress']) ? urldecode($_GET['emailaddress']) : '';
+        $this->setAddress($address);
     }
 
     private function prepareDataForAutoDiscover() {
         $data = file_get_contents("php://input");
         $this->writeToLogFile(print_r($data, true));
-        if ($data != '') {
-            preg_match("/\<EMailAddress\>(.*?)\<\/EMailAddress\>/", $data, $email);
-            $this->email = $email[1];
-            $this->domain = explode('@', $this->email)[1];
-            if (empty($this->domain)) $this->displayDefaultPage();
-        }
+        $found = preg_match("/\<EMailAddress\>(.*?)\<\/EMailAddress\>/", $data, $email);
+        $this->setAddress($found ? html_entity_decode($email[1], ENT_QUOTES | ENT_XML1, 'UTF-8') : '');
     }
 
+    private function setAddress($address) {
+        $parts = explode('@', $address);
+        if (empty($parts[1])) $this->displayDefaultPage();
+        $this->email = $address;
+        $this->domain = $parts[1];
+    }
 
     private function writeToLogFile($text) {
         if($this->debug) file_put_contents('output.log', $text, FILE_APPEND);
@@ -112,13 +114,13 @@ class autoconfig {
     }
 
     private function determineMode() {
-        $hostaddress = $_SERVER['HTTP_HOST'];
+        $hostaddress = strtolower($_SERVER['HTTP_HOST']);
         $hostaddress = explode('.', $hostaddress);
         $this->mode = $hostaddress[0];
     }
 
     private function getIspconfigAutomailSettings($domain) {
-        $error = '';
+        $verify_tls = $this->verifyTls();
         $remote = new SoapClient(null,
             array(
                 'location' => $this->conf['remote_uri'],
@@ -128,8 +130,8 @@ class autoconfig {
                 'stream_context' => stream_context_create(
                     array(
                         'ssl' => array(
-                            'verify_peer' => false,
-                            'verify_peer_name' => false
+                            'verify_peer' => $verify_tls,
+                            'verify_peer_name' => $verify_tls
                         )
                     )
                 )
@@ -144,32 +146,34 @@ class autoconfig {
             $this->writeToLogFile(print_r($data, true));
             $this->writeToLogFile("\n------------------------------\n\n");
         } catch (SoapFault $e) {
-            $error .= print_r($e, true);
-            $error .= $remote->__getLastResponse();
+            error_log('Automail: the ISPConfig remote API call failed: ' . $e->getMessage());
+            $data = 'error';
         }
-
-        if ($error != '') $data = 'error';
 
         return $data;
     }
 
+    // The certificate of ISPConfig is not issued for localhost, so it is not checked there by default.
+    private function verifyTls() {
+        if (isset($this->conf['verify_tls'])) return (bool)$this->conf['verify_tls'];
+        return !in_array(parse_url($this->conf['remote_uri'], PHP_URL_HOST), array('localhost', '127.0.0.1', '[::1]'));
+    }
+
+    // Returns SSL (TLS from the start of the connection), STARTTLS or plain
+    private function getEncryption($protocol) {
+        $use_ssl = $this->automail_settings[$protocol == 'smtp' ? 'use_ssl_out' : 'use_ssl_in'];
+        if ($use_ssl != 'y') return 'plain';
+
+        $tls_ports = array('imap' => '993', 'pop3' => '995', 'smtp' => '465');
+        return $this->automail_settings[$protocol . '_port'] == $tls_ports[$protocol] ? 'SSL' : 'STARTTLS';
+    }
+
     private function write_server_autoconfig($protocol, $type = 'incomingServer') {
-        $server = $this->automail_settings['in_hostname'];
-        if ($this->automail_settings['use_ssl_in'] == 'y') {
-            $ssl = 'STARTTLS';
-            if ($this->automail_settings[$protocol . '_port'] == '993' || $this->automail_settings[$protocol . '_port'] == '995') $ssl = 'SSL';
-        } else {
-            $ssl = 'plain';
-        }
-        if ($type == 'outgoingServer') {
-            $server = $this->automail_settings['out_hostname'];
-            $ssl = @($this->automail_settings['use_ssl_out'] == 'y') ? 'STARTTLS' : 'plain';
-            if ($ssl == 'STARTTLS' && $this->automail_settings[$protocol . '_port'] == '465') $ssl = 'SSL';
-        }
+        $server = $this->automail_settings[$type == 'outgoingServer' ? 'out_hostname' : 'in_hostname'];
         $out = array('name' => $type, 'attributes' => array('type' => $protocol));
         $out[] = array('name' => 'hostname', 'value' => $server);
         $out[] = array('name' => 'port', 'value' => $this->automail_settings[$protocol . '_port']);
-        $out[] = array('name' => 'socketType', 'value' => $ssl);
+        $out[] = array('name' => 'socketType', 'value' => $this->getEncryption($protocol));
         $out[] = array('name' => 'authentication', 'value' => 'password-cleartext');
         $out[] = array('name' => 'username', 'value' => '%EMAILADDRESS%');
 
@@ -177,24 +181,15 @@ class autoconfig {
     }
 
     private function write_server_autodiscover($protocol, $type = 'incomingServer') {
-        $server = $this->automail_settings['in_hostname'];
-        $ssl = @($this->automail_settings['use_ssl_in'] == 'y') ? 'on' : 'off';
+        $server = $this->automail_settings[$type == 'outgoingServer' ? 'out_hostname' : 'in_hostname'];
+        $encryption = $this->getEncryption($protocol);
 
         $out = array('name' => 'Protocol');
-        if ($type == 'outgoingServer') {
-            $server = $this->automail_settings['out_hostname'];
-            $ssl = @($this->automail_settings['use_ssl_out'] == 'y') ? 'on' : 'off';
+        if ($type == 'outgoingServer') $out[] = array('name' => 'UsePOPAuth', 'value' => 'on');
 
-            $out[]=array('name'=>'UsePOPAuth','value'=>'on');
-            if ($this->automail_settings[$protocol . '_port'] == '587') {
-                $out[] = array('name' => 'SSL', 'value' => 'off');
-                $out[] = array('name' => 'Encryption', 'value' => 'TLS');
-            } else {
-                $out[] = array('name' => 'SSL', 'value' => $ssl);
-            }
-        } else {
-            $out[] = array('name' => 'SSL', 'value' => $ssl);
-        }
+        // SSL means TLS from the start of the connection. Encryption overrides it and asks for STARTTLS.
+        $out[] = array('name' => 'SSL', 'value' => $encryption == 'SSL' ? 'on' : 'off');
+        if ($encryption == 'STARTTLS') $out[] = array('name' => 'Encryption', 'value' => 'TLS');
 
         $out[] = array('name' => 'Type', 'value' => strtoupper($protocol));
         $out[] = array('name' => 'LoginName', 'value' => $this->email);
@@ -258,8 +253,9 @@ class autoconfig {
 
     private function generate_xml_element($dom, $data) {
         if (empty($data['name'])) return false;
-        $element_value = (!empty($data['value'])) ? $data['value'] : '';
-        $element = $dom->createElement($data['name'], $element_value);
+        $element = $dom->createElement($data['name']);
+        // A text node, because createElement() does not escape the character & in a value
+        if (isset($data['value']) && $data['value'] != '') $element->appendChild($dom->createTextNode($data['value']));
         if (!empty($data['attributes']) && is_array($data['attributes'])) {
             foreach ($data['attributes'] as $attribute_key => $attribute_value) {
                 $element->setAttribute($attribute_key, $attribute_value);
