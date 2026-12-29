@@ -102,9 +102,23 @@ if($website) {
 		echo "NOTE: .htaccess has your own changes and was not replaced. Please compare it with website/htaccess.\n";
 	}
 
-	if(!is_file($website.'/config.php')) {
-		install_file('website/config.php', $website.'/config.php', 0640, $owner);
-		echo "NOTE: Please enter the remote user in $website/config.php.\n";
+	// config.php contains a password. ISPConfig runs PHP as the owner of the folder, so only this user may
+	// read it. The group of the folder is not used, because it has all websites of the client in it.
+	$config = $website.'/config.php';
+	$folder_uid = fileowner($website);
+	if(!is_file($config)) {
+		install_file('website/config.php', $config, 0640, array('uid' => $folder_uid, 'gid' => 0));
+		echo "NOTE: Please enter the remote user in $config.\n";
+		if($folder_uid === 0) echo "NOTE: The folder belongs to root, so the user that runs PHP is not known. Please make sure that this user can read config.php.\n";
+	} elseif(fileperms($config) & 0004) {
+		echo "NOTE: Every user of this server can read the password in $config.";
+		$user = posix_getpwuid($folder_uid);
+		if($user && $folder_uid !== 0) {
+			$file = escapeshellarg($config);
+			echo " To change this, run:\nchown {$user['name']}:root $file && chmod 640 $file\n";
+		} else {
+			echo " Please allow it only to the user that runs PHP.\n";
+		}
 	}
 	echo "The website has been installed in $website.\n";
 }
