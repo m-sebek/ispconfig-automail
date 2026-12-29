@@ -164,6 +164,7 @@ class autoconfig {
         if ($type == 'outgoingServer') {
             $server = $this->automail_settings['out_hostname'];
             $ssl = @($this->automail_settings['use_ssl_out'] == 'y') ? 'STARTTLS' : 'plain';
+            if ($ssl == 'STARTTLS' && $this->automail_settings[$protocol . '_port'] == '465') $ssl = 'SSL';
         }
         $out = array('name' => $type, 'attributes' => array('type' => $protocol));
         $out[] = array('name' => 'hostname', 'value' => $server);
@@ -199,9 +200,9 @@ class autoconfig {
         $out[] = array('name' => 'LoginName', 'value' => $this->email);
         $out[] = array('name' => 'Server', 'value' => $server);
         $out[] = array('name' => 'Port', 'value' => $this->automail_settings[$protocol . '_port']);
-        $out[] = array('name' => 'SPA', 'value' => 'on');
+        $out[] = array('name' => 'SPA', 'value' => 'off');
         $out[] = array('name' => 'AuthRequired', 'value' => 'on');
-        $out[] = array('name'=>'DomainRequired','value'=>'on');
+        $out[] = array('name'=>'DomainRequired','value'=>'off');
 
         return $out;
     }
@@ -257,7 +258,7 @@ class autoconfig {
 
     private function generate_xml_element($dom, $data) {
         if (empty($data['name'])) return false;
-        $element_value = (!empty($data['value'])) ? $data['value'] : null;
+        $element_value = (!empty($data['value'])) ? $data['value'] : '';
         $element = $dom->createElement($data['name'], $element_value);
         if (!empty($data['attributes']) && is_array($data['attributes'])) {
             foreach ($data['attributes'] as $attribute_key => $attribute_value) {
