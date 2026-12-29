@@ -1,7 +1,6 @@
 <?php
-$wb['about_txt'] = 'About';
-$wb['version_txt'] = 'Version: ';
-$wb['latest_txt'] = 'Aktuell: ';
-$wb['support_txt'] = 'Anleitung: ';
-$wb['support_url'] = 'https://schaal-24.de/ispconfig-automail';
+$wb['about_txt'] = 'Über';
+$wb['version_txt'] = 'Version';
+$wb['support_txt'] = 'Dokumentation';
+$wb['original_txt'] = 'Originalversion';
 ?>

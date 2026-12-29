@@ -1,0 +1,6 @@
+<?php
+$wb['about_txt'] = 'Quant a';
+$wb['version_txt'] = 'Versió';
+$wb['support_txt'] = 'Documentació';
+$wb['original_txt'] = 'Versió original';
+?>

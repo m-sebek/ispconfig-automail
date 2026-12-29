@@ -1,0 +1,6 @@
+<?php
+$wb['about_txt'] = '情報';
+$wb['version_txt'] = 'バージョン';
+$wb['support_txt'] = 'ドキュメント';
+$wb['original_txt'] = 'オリジナル版';
+?>

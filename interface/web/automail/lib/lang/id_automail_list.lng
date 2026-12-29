@@ -1,5 +1,5 @@
 <?php
 $wb['list_head_txt'] = 'Automail';
-$wb['active_txt'] = 'Active';
+$wb['active_txt'] = 'Aktif';
 $wb['server_name_txt'] = 'Server';
 ?>

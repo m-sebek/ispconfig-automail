@@ -1,0 +1,31 @@
+<?php
+$wb['Config'] = 'Konfiguration';
+$wb['title'] = 'Mailserver';
+$wb['server_id_txt'] = 'Mailserver';
+$wb['email_provider_txt'] = 'Udbyder-ID';
+$wb['email_provider_note_txt'] = 'unikt ID';
+$wb['display_name_txt'] = 'Vist navn';
+$wb['display_name_note_txt'] = 'beskrivelse af udbyderen';
+$wb['in_hostname_txt'] = 'Værtsnavn IMAP/POP3';
+$wb['in_hostname_note_txt'] = '';
+$wb['out_hostname_txt'] = 'Værtsnavn SMTP';
+$wb['out_hostname_note_txt'] = '';
+$wb['imap_port_txt'] = 'IMAP-port';
+$wb['imap_port_note_txt'] = '';
+$wb['pop3_port_txt'] = 'POP3-port';
+$wb['pop3_port_note_txt'] = '';
+$wb['smtp_port_txt'] = 'SMTP-port';
+$wb['smtp_port_note_txt'] = '';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_in_note_txt'] = '';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['use_ssl_out_note_txt'] = '';
+$wb['active_txt'] = 'Aktiv';
+$wb['email_provider_error_empty'] = 'Udbyder-ID er tomt.';
+$wb['provider_error_regex'] = 'Udbyder-ID må kun indeholde bogstaver, cifre, punktummer, bindestreger og understregninger.';
+$wb['in_hostname_error_empty'] = 'Værtsnavnet for IMAP/POP3 er tomt.';
+$wb['in_hostname_error_regex'] = 'Værtsnavnet for IMAP/POP3 er ugyldigt.';
+$wb['out_hostname_error_empty'] = 'Værtsnavnet for SMTP er tomt.';
+$wb['out_hostname_error_regex'] = 'Værtsnavnet for SMTP er ugyldigt.';
+$wb['port_error_isint'] = 'Porten skal være et heltal.';
+?>

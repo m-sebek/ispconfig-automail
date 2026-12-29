@@ -1,0 +1,31 @@
+<?php
+$wb['Config'] = '設定';
+$wb['title'] = 'メールサーバー';
+$wb['server_id_txt'] = 'メールサーバー';
+$wb['email_provider_txt'] = 'プロバイダーID';
+$wb['email_provider_note_txt'] = '一意のID';
+$wb['display_name_txt'] = '表示名';
+$wb['display_name_note_txt'] = 'プロバイダーの説明';
+$wb['in_hostname_txt'] = 'IMAP/POP3 ホスト名';
+$wb['in_hostname_note_txt'] = '';
+$wb['out_hostname_txt'] = 'SMTP ホスト名';
+$wb['out_hostname_note_txt'] = '';
+$wb['imap_port_txt'] = 'IMAP ポート';
+$wb['imap_port_note_txt'] = '';
+$wb['pop3_port_txt'] = 'POP3 ポート';
+$wb['pop3_port_note_txt'] = '';
+$wb['smtp_port_txt'] = 'SMTP ポート';
+$wb['smtp_port_note_txt'] = '';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_in_note_txt'] = '';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['use_ssl_out_note_txt'] = '';
+$wb['active_txt'] = '有効';
+$wb['email_provider_error_empty'] = 'プロバイダーIDが空です。';
+$wb['provider_error_regex'] = 'プロバイダーIDに使用できるのは、英数字、ピリオド、ハイフン、アンダースコアのみです。';
+$wb['in_hostname_error_empty'] = 'IMAP/POP3 のホスト名が空です。';
+$wb['in_hostname_error_regex'] = 'IMAP/POP3 のホスト名が無効です。';
+$wb['out_hostname_error_empty'] = 'SMTP のホスト名が空です。';
+$wb['out_hostname_error_regex'] = 'SMTP のホスト名が無効です。';
+$wb['port_error_isint'] = 'ポートは整数で入力してください。';
+?>

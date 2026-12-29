@@ -1,0 +1,6 @@
+<?php
+$wb['about_txt'] = 'Om';
+$wb['version_txt'] = 'Version';
+$wb['support_txt'] = 'Dokumentation';
+$wb['original_txt'] = 'Oprindelig version';
+?>

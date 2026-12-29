@@ -1,0 +1,6 @@
+<?php
+$wb['about_txt'] = '关于';
+$wb['version_txt'] = '版本';
+$wb['support_txt'] = '文档';
+$wb['original_txt'] = '原始版本';
+?>

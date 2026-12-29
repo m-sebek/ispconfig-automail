@@ -1,0 +1,31 @@
+<?php
+$wb['Config'] = '配置';
+$wb['title'] = '邮件服务器';
+$wb['server_id_txt'] = '邮件服务器';
+$wb['email_provider_txt'] = '提供商 ID';
+$wb['email_provider_note_txt'] = '唯一 ID';
+$wb['display_name_txt'] = '显示名称';
+$wb['display_name_note_txt'] = '提供商说明';
+$wb['in_hostname_txt'] = 'IMAP/POP3 主机名';
+$wb['in_hostname_note_txt'] = '';
+$wb['out_hostname_txt'] = 'SMTP 主机名';
+$wb['out_hostname_note_txt'] = '';
+$wb['imap_port_txt'] = 'IMAP 端口';
+$wb['imap_port_note_txt'] = '';
+$wb['pop3_port_txt'] = 'POP3 端口';
+$wb['pop3_port_note_txt'] = '';
+$wb['smtp_port_txt'] = 'SMTP 端口';
+$wb['smtp_port_note_txt'] = '';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_in_note_txt'] = '';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['use_ssl_out_note_txt'] = '';
+$wb['active_txt'] = '启用';
+$wb['email_provider_error_empty'] = '提供商 ID 为空。';
+$wb['provider_error_regex'] = '提供商 ID 只能包含字母、数字、点、连字符和下划线。';
+$wb['in_hostname_error_empty'] = 'IMAP/POP3 的主机名为空。';
+$wb['in_hostname_error_regex'] = 'IMAP/POP3 的主机名无效。';
+$wb['out_hostname_error_empty'] = 'SMTP 的主机名为空。';
+$wb['out_hostname_error_regex'] = 'SMTP 的主机名无效。';
+$wb['port_error_isint'] = '端口必须是整数。';
+?>

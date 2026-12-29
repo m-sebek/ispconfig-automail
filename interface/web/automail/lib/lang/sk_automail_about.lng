@@ -1,7 +1,6 @@
 <?php
-$wb['about_txt'] = 'About';
-$wb['version_txt'] = 'Version: ';
-$wb['latest_txt'] = 'Latest: ';
-$wb['support_txt'] = 'Support: ';
-$wb['support_url'] = 'https://schaal-it.com/ispconfig-automail';
+$wb['about_txt'] = 'O module';
+$wb['version_txt'] = 'Verzia';
+$wb['support_txt'] = 'Dokumentácia';
+$wb['original_txt'] = 'Pôvodná verzia';
 ?>

@@ -1,5 +1,5 @@
 <?php
-$wb['Config']= 'Config';
+$wb['Config'] = 'Konfiguration';
 $wb['title'] = 'Mailserver';
 $wb['server_id_txt'] = 'Mailserver';
 $wb['email_provider_txt'] = 'Provider-ID';
@@ -21,4 +21,11 @@ $wb['use_ssl_in_note_txt'] = '';
 $wb['use_ssl_out_txt'] = 'SSL SMTP';
 $wb['use_ssl_out_note_txt'] = '';
 $wb['active_txt'] = 'Aktiv';
+$wb['email_provider_error_empty'] = 'Die Provider-ID ist leer.';
+$wb['provider_error_regex'] = 'Die Provider-ID darf nur Buchstaben, Ziffern, Punkte, Bindestriche und Unterstriche enthalten.';
+$wb['in_hostname_error_empty'] = 'Der Hostname für IMAP/POP3 ist leer.';
+$wb['in_hostname_error_regex'] = 'Der Hostname für IMAP/POP3 ist ungültig.';
+$wb['out_hostname_error_empty'] = 'Der Hostname für SMTP ist leer.';
+$wb['out_hostname_error_regex'] = 'Der Hostname für SMTP ist ungültig.';
+$wb['port_error_isint'] = 'Der Port muss eine ganze Zahl sein.';
 ?>
