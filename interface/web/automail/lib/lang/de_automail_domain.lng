@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = 'Domain-Einstellungen';
+$wb['domain_note_txt'] = 'Für leere Felder gelten die Einstellungen des Mailservers.';
+$wb['domain_id_txt'] = 'Domain';
+$wb['email_provider_txt'] = 'Provider-ID';
+$wb['display_name_txt'] = 'Anzeigename';
+$wb['in_hostname_txt'] = 'Hostname IMAP/POP3';
+$wb['out_hostname_txt'] = 'Hostname SMTP';
+$wb['imap_port_txt'] = 'IMAP Port';
+$wb['pop3_port_txt'] = 'POP3 Port';
+$wb['smtp_port_txt'] = 'SMTP Port';
+$wb['port_note_txt'] = '0 = nicht anbieten';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = 'wie beim Mailserver';
+$wb['ssl_on_txt'] = 'ein';
+$wb['ssl_off_txt'] = 'aus';
+$wb['active_txt'] = 'Aktiv';
+$wb['domain_error_empty'] = 'Bitte eine Domain auswählen.';
+$wb['domain_error_unique'] = 'Diese Domain hat bereits eigene Einstellungen.';
+$wb['provider_error_regex'] = 'Die Provider-ID darf nur Buchstaben, Ziffern, Punkte, Bindestriche und Unterstriche enthalten.';
+$wb['in_hostname_error_regex'] = 'Der Hostname für IMAP/POP3 ist ungültig.';
+$wb['out_hostname_error_regex'] = 'Der Hostname für SMTP ist ungültig.';
+$wb['port_error_isint'] = 'Der Port muss eine ganze Zahl sein.';
+?>

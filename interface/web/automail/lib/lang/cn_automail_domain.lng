@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = '域名设置';
+$wb['domain_note_txt'] = '空白字段使用邮件服务器的设置。';
+$wb['domain_id_txt'] = '域名';
+$wb['email_provider_txt'] = '提供商 ID';
+$wb['display_name_txt'] = '显示名称';
+$wb['in_hostname_txt'] = 'IMAP/POP3 主机名';
+$wb['out_hostname_txt'] = 'SMTP 主机名';
+$wb['imap_port_txt'] = 'IMAP 端口';
+$wb['pop3_port_txt'] = 'POP3 端口';
+$wb['smtp_port_txt'] = 'SMTP 端口';
+$wb['port_note_txt'] = '0 = 不提供';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = '与邮件服务器相同';
+$wb['ssl_on_txt'] = '开';
+$wb['ssl_off_txt'] = '关';
+$wb['active_txt'] = '启用';
+$wb['domain_error_empty'] = '请选择域名。';
+$wb['domain_error_unique'] = '该域名已有自己的设置。';
+$wb['provider_error_regex'] = '提供商 ID 只能包含字母、数字、点、连字符和下划线。';
+$wb['in_hostname_error_regex'] = 'IMAP/POP3 的主机名无效。';
+$wb['out_hostname_error_regex'] = 'SMTP 的主机名无效。';
+$wb['port_error_isint'] = '端口必须是整数。';
+?>

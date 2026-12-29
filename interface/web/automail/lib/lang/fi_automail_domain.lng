@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = 'Verkkotunnusten asetukset';
+$wb['domain_note_txt'] = 'Tyhjissä kentissä käytetään sähköpostipalvelimen asetuksia.';
+$wb['domain_id_txt'] = 'Verkkotunnus';
+$wb['email_provider_txt'] = 'Palveluntarjoajan tunnus';
+$wb['display_name_txt'] = 'Näyttönimi';
+$wb['in_hostname_txt'] = 'Isäntänimi IMAP/POP3';
+$wb['out_hostname_txt'] = 'Isäntänimi SMTP';
+$wb['imap_port_txt'] = 'IMAP-portti';
+$wb['pop3_port_txt'] = 'POP3-portti';
+$wb['smtp_port_txt'] = 'SMTP-portti';
+$wb['port_note_txt'] = '0 = ei tarjota';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = 'kuten sähköpostipalvelimella';
+$wb['ssl_on_txt'] = 'päällä';
+$wb['ssl_off_txt'] = 'pois';
+$wb['active_txt'] = 'Käytössä';
+$wb['domain_error_empty'] = 'Valitse verkkotunnus.';
+$wb['domain_error_unique'] = 'Tällä verkkotunnuksella on jo omat asetukset.';
+$wb['provider_error_regex'] = 'Palveluntarjoajan tunnus saa sisältää vain kirjaimia, numeroita, pisteitä, yhdysmerkkejä ja alaviivoja.';
+$wb['in_hostname_error_regex'] = 'Isäntänimi (IMAP/POP3) on virheellinen.';
+$wb['out_hostname_error_regex'] = 'Isäntänimi (SMTP) on virheellinen.';
+$wb['port_error_isint'] = 'Portin on oltava kokonaisluku.';
+?>

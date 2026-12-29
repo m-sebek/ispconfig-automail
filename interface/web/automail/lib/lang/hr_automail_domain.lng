@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = 'Postavke domena';
+$wb['domain_note_txt'] = 'Za prazna polja vrijede postavke poslužitelja e-pošte.';
+$wb['domain_id_txt'] = 'Domena';
+$wb['email_provider_txt'] = 'ID pružatelja usluge';
+$wb['display_name_txt'] = 'Prikazano ime';
+$wb['in_hostname_txt'] = 'Naziv poslužitelja IMAP/POP3';
+$wb['out_hostname_txt'] = 'Naziv poslužitelja SMTP';
+$wb['imap_port_txt'] = 'Port IMAP';
+$wb['pop3_port_txt'] = 'Port POP3';
+$wb['smtp_port_txt'] = 'Port SMTP';
+$wb['port_note_txt'] = '0 = ne nudi';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = 'kao na poslužitelju e-pošte';
+$wb['ssl_on_txt'] = 'uključeno';
+$wb['ssl_off_txt'] = 'isključeno';
+$wb['active_txt'] = 'Aktivno';
+$wb['domain_error_empty'] = 'Odaberite domenu.';
+$wb['domain_error_unique'] = 'Ova domena već ima vlastite postavke.';
+$wb['provider_error_regex'] = 'ID pružatelja usluge smije sadržavati samo slova, znamenke, točke, crtice i podvlake.';
+$wb['in_hostname_error_regex'] = 'Naziv poslužitelja za IMAP/POP3 nije valjan.';
+$wb['out_hostname_error_regex'] = 'Naziv poslužitelja za SMTP nije valjan.';
+$wb['port_error_isint'] = 'Port mora biti cijeli broj.';
+?>

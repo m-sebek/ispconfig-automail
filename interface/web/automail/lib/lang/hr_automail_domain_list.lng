@@ -1,0 +1,6 @@
+<?php
+$wb['list_head_txt'] = 'Postavke domena';
+$wb['active_txt'] = 'Aktivno';
+$wb['domain_txt'] = 'Domena';
+$wb['in_hostname_txt'] = 'Naziv poslužitelja IMAP/POP3';
+?>

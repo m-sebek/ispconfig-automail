@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = 'Nastavení domén';
+$wb['domain_note_txt'] = 'Pro prázdná pole platí nastavení poštovního serveru.';
+$wb['domain_id_txt'] = 'Doména';
+$wb['email_provider_txt'] = 'ID poskytovatele';
+$wb['display_name_txt'] = 'Zobrazovaný název';
+$wb['in_hostname_txt'] = 'Název serveru IMAP/POP3';
+$wb['out_hostname_txt'] = 'Název serveru SMTP';
+$wb['imap_port_txt'] = 'Port IMAP';
+$wb['pop3_port_txt'] = 'Port POP3';
+$wb['smtp_port_txt'] = 'Port SMTP';
+$wb['port_note_txt'] = '0 = nenabízet';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = 'jako na poštovním serveru';
+$wb['ssl_on_txt'] = 'zapnuto';
+$wb['ssl_off_txt'] = 'vypnuto';
+$wb['active_txt'] = 'Aktivní';
+$wb['domain_error_empty'] = 'Vyberte doménu.';
+$wb['domain_error_unique'] = 'Tato doména už má vlastní nastavení.';
+$wb['provider_error_regex'] = 'ID poskytovatele může obsahovat jen písmena, číslice, tečky, spojovníky a podtržítka.';
+$wb['in_hostname_error_regex'] = 'Název serveru pro IMAP/POP3 je neplatný.';
+$wb['out_hostname_error_regex'] = 'Název serveru pro SMTP je neplatný.';
+$wb['port_error_isint'] = 'Port musí být celé číslo.';
+?>

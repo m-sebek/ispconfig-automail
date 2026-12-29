@@ -1,0 +1,6 @@
+<?php
+$wb['list_head_txt'] = 'Domainbeállítások';
+$wb['active_txt'] = 'Aktív';
+$wb['domain_txt'] = 'Domain';
+$wb['in_hostname_txt'] = 'IMAP/POP3 gépnév';
+?>

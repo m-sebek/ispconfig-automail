@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = 'Domain settings';
+$wb['domain_note_txt'] = 'Empty fields use the settings of the mail server.';
+$wb['domain_id_txt'] = 'Domain';
+$wb['email_provider_txt'] = 'Provider-ID';
+$wb['display_name_txt'] = 'Display Name';
+$wb['in_hostname_txt'] = 'Hostname IMAP/POP3';
+$wb['out_hostname_txt'] = 'Hostname SMTP';
+$wb['imap_port_txt'] = 'IMAP Port';
+$wb['pop3_port_txt'] = 'POP3 Port';
+$wb['smtp_port_txt'] = 'SMTP Port';
+$wb['port_note_txt'] = '0 = do not offer';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = 'as on the mail server';
+$wb['ssl_on_txt'] = 'on';
+$wb['ssl_off_txt'] = 'off';
+$wb['active_txt'] = 'Active';
+$wb['domain_error_empty'] = 'Please select a domain.';
+$wb['domain_error_unique'] = 'This domain already has its own settings.';
+$wb['provider_error_regex'] = 'The Provider-ID may contain only letters, digits, dots, hyphens and underscores.';
+$wb['in_hostname_error_regex'] = 'The hostname for IMAP/POP3 is invalid.';
+$wb['out_hostname_error_regex'] = 'The hostname for SMTP is invalid.';
+$wb['port_error_isint'] = 'The port must be a whole number.';
+?>

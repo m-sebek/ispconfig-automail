@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = 'Настройки доменов';
+$wb['domain_note_txt'] = 'Для пустых полей действуют настройки почтового сервера.';
+$wb['domain_id_txt'] = 'Домен';
+$wb['email_provider_txt'] = 'ID провайдера';
+$wb['display_name_txt'] = 'Отображаемое имя';
+$wb['in_hostname_txt'] = 'Имя хоста IMAP/POP3';
+$wb['out_hostname_txt'] = 'Имя хоста SMTP';
+$wb['imap_port_txt'] = 'Порт IMAP';
+$wb['pop3_port_txt'] = 'Порт POP3';
+$wb['smtp_port_txt'] = 'Порт SMTP';
+$wb['port_note_txt'] = '0 = не предлагать';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = 'как на почтовом сервере';
+$wb['ssl_on_txt'] = 'включено';
+$wb['ssl_off_txt'] = 'выключено';
+$wb['active_txt'] = 'Активно';
+$wb['domain_error_empty'] = 'Выберите домен.';
+$wb['domain_error_unique'] = 'У этого домена уже есть собственные настройки.';
+$wb['provider_error_regex'] = 'ID провайдера может содержать только буквы, цифры, точки, дефисы и подчёркивания.';
+$wb['in_hostname_error_regex'] = 'Имя хоста для IMAP/POP3 недопустимо.';
+$wb['out_hostname_error_regex'] = 'Имя хоста для SMTP недопустимо.';
+$wb['port_error_isint'] = 'Порт должен быть целым числом.';
+?>

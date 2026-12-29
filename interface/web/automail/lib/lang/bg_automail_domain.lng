@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = 'Настройки на домейните';
+$wb['domain_note_txt'] = 'За празните полета важат настройките на пощенския сървър.';
+$wb['domain_id_txt'] = 'Домейн';
+$wb['email_provider_txt'] = 'ID на доставчика';
+$wb['display_name_txt'] = 'Показвано име';
+$wb['in_hostname_txt'] = 'Име на хост IMAP/POP3';
+$wb['out_hostname_txt'] = 'Име на хост SMTP';
+$wb['imap_port_txt'] = 'Порт IMAP';
+$wb['pop3_port_txt'] = 'Порт POP3';
+$wb['smtp_port_txt'] = 'Порт SMTP';
+$wb['port_note_txt'] = '0 = не се предлага';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = 'както на пощенския сървър';
+$wb['ssl_on_txt'] = 'включено';
+$wb['ssl_off_txt'] = 'изключено';
+$wb['active_txt'] = 'Активен';
+$wb['domain_error_empty'] = 'Изберете домейн.';
+$wb['domain_error_unique'] = 'Този домейн вече има собствени настройки.';
+$wb['provider_error_regex'] = 'ID на доставчика може да съдържа само букви, цифри, точки, тирета и долни черти.';
+$wb['in_hostname_error_regex'] = 'Името на хоста за IMAP/POP3 е невалидно.';
+$wb['out_hostname_error_regex'] = 'Името на хоста за SMTP е невалидно.';
+$wb['port_error_isint'] = 'Портът трябва да е цяло число.';
+?>

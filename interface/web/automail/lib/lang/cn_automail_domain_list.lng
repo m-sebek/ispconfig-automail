@@ -1,0 +1,6 @@
+<?php
+$wb['list_head_txt'] = '域名设置';
+$wb['active_txt'] = '启用';
+$wb['domain_txt'] = '域名';
+$wb['in_hostname_txt'] = 'IMAP/POP3 主机名';
+?>

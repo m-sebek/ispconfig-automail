@@ -1,0 +1,6 @@
+<?php
+$wb['list_head_txt'] = 'Verkkotunnusten asetukset';
+$wb['active_txt'] = 'Käytössä';
+$wb['domain_txt'] = 'Verkkotunnus';
+$wb['in_hostname_txt'] = 'Isäntänimi IMAP/POP3';
+?>

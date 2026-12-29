@@ -38,11 +38,16 @@ class remoting_automail extends remoting {
 			return false;
 		}
 
-		$data = $app->db->queryOneRecord("SELECT email_provider, display_name, in_hostname, out_hostname, imap_port, pop3_port, smtp_port, use_ssl_in, use_ssl_out FROM mail_config WHERE server_id = (SELECT server_id FROM mail_domain WHERE domain = ?) AND active = 'y'", $domain);
-	
-		if(is_array($data) && !empty($data)) {
-		} else {
-			$data = 'no data found';
+		$fields = 'email_provider, display_name, in_hostname, out_hostname, imap_port, pop3_port, smtp_port, use_ssl_in, use_ssl_out';
+		$data = $app->db->queryOneRecord("SELECT $fields FROM mail_config WHERE server_id = (SELECT server_id FROM mail_domain WHERE domain = ?) AND active = 'y'", $domain);
+		if(!is_array($data) || empty($data)) return 'no data found';
+
+		// The domain can have its own settings. Empty values leave the settings of the mail server.
+		$own = $app->db->queryOneRecord("SELECT $fields FROM automail_domain WHERE domain_id = (SELECT domain_id FROM mail_domain WHERE domain = ?) AND active = 'y'", $domain);
+		if(is_array($own)) {
+			foreach($own as $field => $value) {
+				if((string)$value !== '') $data[$field] = $value;
+			}
 		}
 
 		return $data;

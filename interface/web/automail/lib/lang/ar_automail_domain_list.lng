@@ -1,0 +1,6 @@
+<?php
+$wb['list_head_txt'] = 'إعدادات النطاقات';
+$wb['active_txt'] = 'نشط';
+$wb['domain_txt'] = 'النطاق';
+$wb['in_hostname_txt'] = 'اسم المضيف IMAP/POP3';
+?>

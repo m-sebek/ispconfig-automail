@@ -1,0 +1,6 @@
+<?php
+$wb['list_head_txt'] = 'Ρυθμίσεις τομέων';
+$wb['active_txt'] = 'Ενεργό';
+$wb['domain_txt'] = 'Τομέας';
+$wb['in_hostname_txt'] = 'Όνομα διακομιστή IMAP/POP3';
+?>

@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = 'ドメイン設定';
+$wb['domain_note_txt'] = '空欄にはメールサーバーの設定が使われます。';
+$wb['domain_id_txt'] = 'ドメイン';
+$wb['email_provider_txt'] = 'プロバイダーID';
+$wb['display_name_txt'] = '表示名';
+$wb['in_hostname_txt'] = 'IMAP/POP3 ホスト名';
+$wb['out_hostname_txt'] = 'SMTP ホスト名';
+$wb['imap_port_txt'] = 'IMAP ポート';
+$wb['pop3_port_txt'] = 'POP3 ポート';
+$wb['smtp_port_txt'] = 'SMTP ポート';
+$wb['port_note_txt'] = '0 = 提供しない';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = 'メールサーバーと同じ';
+$wb['ssl_on_txt'] = 'オン';
+$wb['ssl_off_txt'] = 'オフ';
+$wb['active_txt'] = '有効';
+$wb['domain_error_empty'] = 'ドメインを選択してください。';
+$wb['domain_error_unique'] = 'このドメインにはすでに個別の設定があります。';
+$wb['provider_error_regex'] = 'プロバイダーIDに使用できるのは、英数字、ピリオド、ハイフン、アンダースコアのみです。';
+$wb['in_hostname_error_regex'] = 'IMAP/POP3 のホスト名が無効です。';
+$wb['out_hostname_error_regex'] = 'SMTP のホスト名が無効です。';
+$wb['port_error_isint'] = 'ポートは整数で入力してください。';
+?>

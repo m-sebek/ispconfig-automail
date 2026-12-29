@@ -1,0 +1,6 @@
+<?php
+$wb['list_head_txt'] = 'Alan adı ayarları';
+$wb['active_txt'] = 'Etkin';
+$wb['domain_txt'] = 'Alan adı';
+$wb['in_hostname_txt'] = 'Sunucu adı IMAP/POP3';
+?>

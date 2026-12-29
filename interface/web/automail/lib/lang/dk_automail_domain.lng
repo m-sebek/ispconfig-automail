@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = 'Domæneindstillinger';
+$wb['domain_note_txt'] = 'For tomme felter gælder mailserverens indstillinger.';
+$wb['domain_id_txt'] = 'Domæne';
+$wb['email_provider_txt'] = 'Udbyder-ID';
+$wb['display_name_txt'] = 'Vist navn';
+$wb['in_hostname_txt'] = 'Værtsnavn IMAP/POP3';
+$wb['out_hostname_txt'] = 'Værtsnavn SMTP';
+$wb['imap_port_txt'] = 'IMAP-port';
+$wb['pop3_port_txt'] = 'POP3-port';
+$wb['smtp_port_txt'] = 'SMTP-port';
+$wb['port_note_txt'] = '0 = tilbyd ikke';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = 'som på mailserveren';
+$wb['ssl_on_txt'] = 'til';
+$wb['ssl_off_txt'] = 'fra';
+$wb['active_txt'] = 'Aktiv';
+$wb['domain_error_empty'] = 'Vælg et domæne.';
+$wb['domain_error_unique'] = 'Dette domæne har allerede sine egne indstillinger.';
+$wb['provider_error_regex'] = 'Udbyder-ID må kun indeholde bogstaver, cifre, punktummer, bindestreger og understregninger.';
+$wb['in_hostname_error_regex'] = 'Værtsnavnet for IMAP/POP3 er ugyldigt.';
+$wb['out_hostname_error_regex'] = 'Værtsnavnet for SMTP er ugyldigt.';
+$wb['port_error_isint'] = 'Porten skal være et heltal.';
+?>

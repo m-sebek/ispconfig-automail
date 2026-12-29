@@ -18,3 +18,25 @@ CREATE TABLE IF NOT EXISTS `mail_config` (
   `active` enum('n','y') NOT NULL DEFAULT 'y',
   PRIMARY KEY (`config_id`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS `automail_domain` (
+  `automail_domain_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `sys_userid` int(11) unsigned NOT NULL DEFAULT '0',
+  `sys_groupid` int(11) unsigned NOT NULL DEFAULT '0',
+  `sys_perm_user` varchar(5) NOT NULL DEFAULT '',
+  `sys_perm_group` varchar(5) NOT NULL DEFAULT '',
+  `sys_perm_other` varchar(5) NOT NULL DEFAULT '',
+  `domain_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `email_provider` varchar(255) NOT NULL DEFAULT '',
+  `display_name` varchar(255) NOT NULL DEFAULT '',
+  `in_hostname` varchar(255) NOT NULL DEFAULT '',
+  `out_hostname` varchar(255) NOT NULL DEFAULT '',
+  `imap_port` varchar(5) NOT NULL DEFAULT '',
+  `pop3_port` varchar(5) NOT NULL DEFAULT '',
+  `smtp_port` varchar(5) NOT NULL DEFAULT '',
+  `use_ssl_in` enum('','y','n') NOT NULL DEFAULT '',
+  `use_ssl_out` enum('','y','n') NOT NULL DEFAULT '',
+  `active` enum('n','y') NOT NULL DEFAULT 'y',
+  PRIMARY KEY (`automail_domain_id`),
+  UNIQUE KEY `domain_id` (`domain_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

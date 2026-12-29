@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = 'Paramètres des domaines';
+$wb['domain_note_txt'] = 'Les champs vides reprennent les paramètres du serveur de messagerie.';
+$wb['domain_id_txt'] = 'Domaine';
+$wb['email_provider_txt'] = 'ID du fournisseur';
+$wb['display_name_txt'] = 'Nom affiché';
+$wb['in_hostname_txt'] = 'Nom d\'hôte IMAP/POP3';
+$wb['out_hostname_txt'] = 'Nom d\'hôte SMTP';
+$wb['imap_port_txt'] = 'Port IMAP';
+$wb['pop3_port_txt'] = 'Port POP3';
+$wb['smtp_port_txt'] = 'Port SMTP';
+$wb['port_note_txt'] = '0 = ne pas proposer';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = 'comme sur le serveur de messagerie';
+$wb['ssl_on_txt'] = 'activé';
+$wb['ssl_off_txt'] = 'désactivé';
+$wb['active_txt'] = 'Actif';
+$wb['domain_error_empty'] = 'Veuillez sélectionner un domaine.';
+$wb['domain_error_unique'] = 'Ce domaine a déjà ses propres paramètres.';
+$wb['provider_error_regex'] = 'L\'ID du fournisseur ne peut contenir que des lettres, des chiffres, des points, des traits d\'union et des tirets bas.';
+$wb['in_hostname_error_regex'] = 'Le nom d\'hôte pour IMAP/POP3 n\'est pas valide.';
+$wb['out_hostname_error_regex'] = 'Le nom d\'hôte pour SMTP n\'est pas valide.';
+$wb['port_error_isint'] = 'Le port doit être un nombre entier.';
+?>

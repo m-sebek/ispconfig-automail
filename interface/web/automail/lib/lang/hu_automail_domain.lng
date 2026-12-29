@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = 'Domainbeállítások';
+$wb['domain_note_txt'] = 'Az üres mezőkre a levelezőszerver beállításai érvényesek.';
+$wb['domain_id_txt'] = 'Domain';
+$wb['email_provider_txt'] = 'Szolgáltató azonosítója';
+$wb['display_name_txt'] = 'Megjelenített név';
+$wb['in_hostname_txt'] = 'IMAP/POP3 gépnév';
+$wb['out_hostname_txt'] = 'SMTP gépnév';
+$wb['imap_port_txt'] = 'IMAP port';
+$wb['pop3_port_txt'] = 'POP3 port';
+$wb['smtp_port_txt'] = 'SMTP port';
+$wb['port_note_txt'] = '0 = nem ajánlja fel';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = 'mint a levelezőszerveren';
+$wb['ssl_on_txt'] = 'be';
+$wb['ssl_off_txt'] = 'ki';
+$wb['active_txt'] = 'Aktív';
+$wb['domain_error_empty'] = 'Válasszon domaint.';
+$wb['domain_error_unique'] = 'Ennek a domainnek már vannak saját beállításai.';
+$wb['provider_error_regex'] = 'A szolgáltató azonosítója csak betűket, számjegyeket, pontokat, kötőjeleket és aláhúzásjeleket tartalmazhat.';
+$wb['in_hostname_error_regex'] = 'A gépnév (IMAP/POP3) érvénytelen.';
+$wb['out_hostname_error_regex'] = 'A gépnév (SMTP) érvénytelen.';
+$wb['port_error_isint'] = 'A portnak egész számnak kell lennie.';
+?>

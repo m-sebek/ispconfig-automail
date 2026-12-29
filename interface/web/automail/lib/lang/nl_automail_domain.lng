@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = 'Domeininstellingen';
+$wb['domain_note_txt'] = 'Voor lege velden gelden de instellingen van de mailserver.';
+$wb['domain_id_txt'] = 'Domein';
+$wb['email_provider_txt'] = 'Provider-ID';
+$wb['display_name_txt'] = 'Weergavenaam';
+$wb['in_hostname_txt'] = 'Hostnaam IMAP/POP3';
+$wb['out_hostname_txt'] = 'Hostnaam SMTP';
+$wb['imap_port_txt'] = 'IMAP-poort';
+$wb['pop3_port_txt'] = 'POP3-poort';
+$wb['smtp_port_txt'] = 'SMTP-poort';
+$wb['port_note_txt'] = '0 = niet aanbieden';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = 'zoals op de mailserver';
+$wb['ssl_on_txt'] = 'aan';
+$wb['ssl_off_txt'] = 'uit';
+$wb['active_txt'] = 'Actief';
+$wb['domain_error_empty'] = 'Selecteer een domein.';
+$wb['domain_error_unique'] = 'Dit domein heeft al eigen instellingen.';
+$wb['provider_error_regex'] = 'De provider-ID mag alleen letters, cijfers, punten, koppeltekens en onderstrepingstekens bevatten.';
+$wb['in_hostname_error_regex'] = 'De hostnaam voor IMAP/POP3 is ongeldig.';
+$wb['out_hostname_error_regex'] = 'De hostnaam voor SMTP is ongeldig.';
+$wb['port_error_isint'] = 'De poort moet een geheel getal zijn.';
+?>

@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = 'Configuració de dominis';
+$wb['domain_note_txt'] = 'Els camps buits fan servir la configuració del servidor de correu.';
+$wb['domain_id_txt'] = 'Domini';
+$wb['email_provider_txt'] = 'ID del proveïdor';
+$wb['display_name_txt'] = 'Nom visible';
+$wb['in_hostname_txt'] = 'Nom d\'amfitrió IMAP/POP3';
+$wb['out_hostname_txt'] = 'Nom d\'amfitrió SMTP';
+$wb['imap_port_txt'] = 'Port IMAP';
+$wb['pop3_port_txt'] = 'Port POP3';
+$wb['smtp_port_txt'] = 'Port SMTP';
+$wb['port_note_txt'] = '0 = no oferir';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = 'com al servidor de correu';
+$wb['ssl_on_txt'] = 'activat';
+$wb['ssl_off_txt'] = 'desactivat';
+$wb['active_txt'] = 'Actiu';
+$wb['domain_error_empty'] = 'Seleccioneu un domini.';
+$wb['domain_error_unique'] = 'Aquest domini ja té la seva pròpia configuració.';
+$wb['provider_error_regex'] = 'L\'ID del proveïdor només pot contenir lletres, xifres, punts, guions i guions baixos.';
+$wb['in_hostname_error_regex'] = 'El nom d\'amfitrió per a IMAP/POP3 no és vàlid.';
+$wb['out_hostname_error_regex'] = 'El nom d\'amfitrió per a SMTP no és vàlid.';
+$wb['port_error_isint'] = 'El port ha de ser un nombre enter.';
+?>

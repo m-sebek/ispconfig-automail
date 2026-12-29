@@ -1,0 +1,25 @@
+<?php
+$wb['Domain settings'] = 'Alan adı ayarları';
+$wb['domain_note_txt'] = 'Boş alanlar için e-posta sunucusunun ayarları geçerlidir.';
+$wb['domain_id_txt'] = 'Alan adı';
+$wb['email_provider_txt'] = 'Sağlayıcı kimliği';
+$wb['display_name_txt'] = 'Görünen ad';
+$wb['in_hostname_txt'] = 'Sunucu adı IMAP/POP3';
+$wb['out_hostname_txt'] = 'Sunucu adı SMTP';
+$wb['imap_port_txt'] = 'IMAP bağlantı noktası';
+$wb['pop3_port_txt'] = 'POP3 bağlantı noktası';
+$wb['smtp_port_txt'] = 'SMTP bağlantı noktası';
+$wb['port_note_txt'] = '0 = sunma';
+$wb['use_ssl_in_txt'] = 'SSL IMAP/POP3';
+$wb['use_ssl_out_txt'] = 'SSL SMTP';
+$wb['server_setting_txt'] = 'e-posta sunucusundaki gibi';
+$wb['ssl_on_txt'] = 'açık';
+$wb['ssl_off_txt'] = 'kapalı';
+$wb['active_txt'] = 'Etkin';
+$wb['domain_error_empty'] = 'Bir alan adı seçin.';
+$wb['domain_error_unique'] = 'Bu alan adının zaten kendi ayarları var.';
+$wb['provider_error_regex'] = 'Sağlayıcı kimliği yalnızca harf, rakam, nokta, kısa çizgi ve alt çizgi içerebilir.';
+$wb['in_hostname_error_regex'] = 'IMAP/POP3 için sunucu adı geçersiz.';
+$wb['out_hostname_error_regex'] = 'SMTP için sunucu adı geçersiz.';
+$wb['port_error_isint'] = 'Bağlantı noktası bir tam sayı olmalıdır.';
+?>
