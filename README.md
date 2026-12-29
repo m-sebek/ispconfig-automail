@@ -5,7 +5,9 @@ Automatic mail account setup for domains hosted on an [ISPConfig](https://www.is
 - **Autoconfig** for Thunderbird and other clients that use the same format
 - **Autodiscover** for Outlook (IMAP/POP3/SMTP accounts only, not Exchange)
 
-This is a modified copy of [ISPConfig Automail 1.3](https://schaal-it.com/ispconfig-automail) by Florian Schaal, schaal @it UG. It fixes the answers for Outlook and Thunderbird, makes the module work with current ISPConfig versions and PHP 8, and adds translations. See [CHANGELOG.md](CHANGELOG.md) for details. This copy is not maintained or endorsed by schaal @it or by the ISPConfig project.
+In ISPConfig you set the values for each mail server, and different values for single domains if you need them. A status page shows which of your domains still miss a DNS record.
+
+This is a modified copy of [ISPConfig Automail 1.3](https://schaal-it.com/ispconfig-automail) by Florian Schaal, schaal @it UG. It fixes the answers for Outlook and Thunderbird, makes the module work with current ISPConfig versions and PHP 8, and adds domain settings, the DNS status page and translations. See [CHANGELOG.md](CHANGELOG.md) for details. This copy is not maintained or endorsed by schaal @it or by the ISPConfig project.
 
 ## Contents
 
@@ -13,6 +15,8 @@ This is a modified copy of [ISPConfig Automail 1.3](https://schaal-it.com/ispcon
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Settings and ports](#settings-and-ports)
+- [Settings for single domains](#settings-for-single-domains)
+- [DNS status](#dns-status)
 - [Testing](#testing)
 - [Remote API](#remote-api)
 - [Troubleshooting](#troubleshooting)
@@ -27,7 +31,7 @@ This is a modified copy of [ISPConfig Automail 1.3](https://schaal-it.com/ispcon
 
 The package has two parts:
 
-1. **An ISPConfig module** (`interface/`). It adds an *Automail* tab where the administrator enters the mail settings for each mail server. They are stored in the table `mail_config`. It also adds [remote API functions](#remote-api).
+1. **An ISPConfig module** (`interface/`). It adds an *Automail* tab where the administrator enters the mail settings for each mail server (table `mail_config`) and, if needed, for single domains (table `automail_domain`). It also adds [remote API functions](#remote-api).
 2. **A small website** (`website/`). Mail clients send their requests to it. It looks up the settings through the ISPConfig remote API and returns them as XML.
 
 ```
@@ -42,6 +46,7 @@ Only the domain part of the address is looked up. The domain must exist in ISPCo
 ## Requirements
 
 - ISPConfig 3.1 or newer
+- PHP 7 or newer
 - A website with PHP and the extensions `soap` and `dom` (`php-soap` and `php-xml` on Debian)
 - Apache with `mod_rewrite`, or nginx
 - A TLS certificate for the Autodiscover host name
@@ -69,7 +74,7 @@ cd ispconfig-automail
 php install.php
 ```
 
-The script creates the table `mail_config` if it does not exist, and copies `interface/` to `/usr/local/ispconfig`. If something fails, it stops with an error message.
+The script creates the database tables if they do not exist, and copies `interface/` to `/usr/local/ispconfig`. If something fails, it stops with an error message. The files of the website are installed later, in step 7.
 
 ### 2. Enable the module
 
@@ -89,7 +94,7 @@ The remote API must be enabled: `remote_api_allowed=yes` in `/usr/local/ispconfi
 
 ### 4. Enter the mail server settings
 
-In the *Automail* tab, add one record for each mail server. Recommended values:
+In **Automail > Mail servers**, add one record for each mail server. Recommended values:
 
 | Field | Value |
 |---|---|
@@ -158,9 +163,15 @@ location / {
 }
 ```
 
-### 7. Upload the website files
+### 7. Install the website files
 
-Copy the files from `website/` to the document root of the new site. On Apache, rename `htaccess` to `.htaccess`. On nginx, leave it out.
+Run the installer again, now with the document root of the new site:
+
+```bash
+php install.php --website=/var/www/autoconfig.example.com/web
+```
+
+It installs the files from `website/` and creates `config.php`. An existing `config.php` or `index.html` is never replaced. If the website runs on a different server than the ISPConfig interface, copy the files from `website/` yourself and rename `htaccess` to `.htaccess`. nginx does not use this file.
 
 Then edit `config.php`:
 
@@ -208,6 +219,43 @@ More details:
 - The user name is always the full e-mail address, which is the usual ISPConfig setup.
 - Clients are told to use normal password authentication, so keep SSL on.
 - Use one record per mail server. If a server has more active records, only one of them is used.
+
+## Settings for single domains
+
+By default, a domain gets the settings of its mail server. In **Automail > Domain settings** you can add a record for a domain that needs something else, for example a different server name or no POP3.
+
+- **Empty fields use the settings of the mail server.** Fill in only what is different.
+- The port `0` means that the protocol is not offered to this domain.
+- The mail server must still have an active record, and the domain must be a mail domain in ISPConfig.
+- If you enter a different server name, the certificate of your mail server must contain it. Otherwise, mail clients show a warning. The module does not create certificates.
+
+## DNS status
+
+**Automail > DNS status** shows for each active mail domain:
+
+| Column | What is checked |
+|---|---|
+| Mail delivery (MX) | an MX record leads to the mail server of the domain |
+| Thunderbird | `autoconfig.` + domain leads to the Automail website |
+| Outlook | the SRV record `_autodiscover._tcp` leads to the Automail website on port 443, or `autodiscover.` + domain is a name of this website |
+
+| Result | Meaning |
+|---|---|
+| OK | the record is correct |
+| Found | there is a record, but the Automail website is not in this ISPConfig, so the record cannot be compared |
+| Missing | there is no record |
+| Leads elsewhere | the record leads to the server that is shown. This can be intended, for example with a spam filter in front of your server. |
+| No answer | no DNS server answered |
+
+The page finds the website by its name: an active website or alias domain in ISPConfig whose name starts with `autoconfig.` or `autodiscover.`.
+
+The records are read from the public name servers of each domain, not from the DNS server of your system, so you see what mail clients see. To find these name servers, the page asks the public DNS servers `1.1.1.1` and `8.8.8.8`. To use others, add this line to `/usr/local/ispconfig/interface/lib/config.inc.local.php`:
+
+```php
+$conf['automail_dns_servers'] = array('9.9.9.9');
+```
+
+The ISPConfig server needs outgoing DNS (UDP port 53). The page only reads records and never changes them.
 
 ## Testing
 
@@ -287,8 +335,8 @@ A remote user with the permission *Automail functions* can call:
 
 | Function | Result |
 |---|---|
-| `automail_get($session_id, $domain)` | the active settings for a mail domain as an array, or the text `no data found` |
-| `automail_add($session_id, $client_id, $params)` | adds a record and returns its ID |
+| `automail_get($session_id, $domain)` | the active settings for a mail domain as an array, or the text `no data found`. The settings of the domain are already included. |
+| `automail_add($session_id, $client_id, $params)` | adds a record for a mail server and returns its ID |
 
 Example:
 
@@ -317,27 +365,44 @@ Use the client ID `0` to create the record as the administrator.
 | Problem | Likely cause |
 |---|---|
 | `no data` | The domain is not a mail domain in ISPConfig, its mail server has no active Automail record, or the remote API call failed. A failed call writes a line with `Automail:` and the reason to the PHP error log. Check `config.php`, the permissions of the remote user and its allowed IP addresses. Without remote access, only `localhost` works in `remote_uri` (see step 3). |
-| `no data`, and the log says `Could not connect to host` | The server or port in `remote_uri` is wrong or blocked, or its certificate is self-signed, expired or issued for a different name. For the certificate, use the right name or see `verify_tls` in [step 7](#7-upload-the-website-files). |
+| `no data`, and the log says `Could not connect to host` | The server or port in `remote_uri` is wrong or blocked, or its certificate is self-signed, expired or issued for a different name. For the certificate, use the right name or see `verify_tls` in [step 7](#7-install-the-website-files). |
 | `unknown mode` | The host name does not start with `autoconfig.` or `autodiscover.`. |
 | An HTML page instead of XML | The request has no e-mail address, or it reached the start page `index.html`. |
+| HTTP 500 for every page, and the log says `Invalid command 'Deny'` | The `.htaccess` is from version 1.4.0 or older. Replace it with [`website/htaccess`](website/htaccess). |
 | 404 for `config-v1.1.xml` or `autodiscover.xml` | The rewrite rules are not active: `.htaccess` is missing or still named `htaccess`, `mod_rewrite` is off, or the nginx directives are missing. |
+| *No answer* for all domains in the DNS status | A firewall blocks outgoing DNS from the ISPConfig server. |
 | HTTP 500, `Class "SoapClient" not found` in the log | The PHP extension `soap` is missing. |
 | The client finds the settings, but cannot connect | The mail server does not offer the encryption that belongs to the port, see [Settings and ports](#settings-and-ports). |
-| Outlook does not find the settings | The SRV record is missing or has a wrong port (it must be 443), or `autodiscover.example.com` is not in the certificate. |
+| Thunderbird or Outlook does not find the settings | A DNS record is missing or wrong, see [DNS status](#dns-status). |
+| Only Outlook does not find the settings | The SRV record is missing or has a wrong port (it must be 443), or `autodiscover.example.com` is not in the certificate. |
 | PHP messages before the XML | `display_errors` is on. Turn it off for this website. |
 
 To see the request, the API answer and the result, set `$debug = true` in `autoconfig.inc.php`. The script then writes to `output.log` in its folder, if PHP can write there. The file contains e-mail addresses and API session IDs and can be downloaded from the web, so turn debugging off and delete the file when you finish.
 
 ## Upgrading
 
-This works for the original package 1.3 and for older versions of this repository. Your settings and your `config.php` stay as they are.
+This works for the original package 1.3 and for older versions of this repository. Your settings, `config.php` and `index.html` stay as they are.
 
-1. Get the new version and run `php install.php` as root, as in [step 1](#1-install-the-ispconfig-module). If you already have the repository, run `git pull` first.
-2. Back up `autoconfig.inc.php` on your Automail website and replace it with the new [`website/autoconfig.inc.php`](website/autoconfig.inc.php).
-3. If `remote_uri` in `config.php` points to another server or uses a public host name, that name must now have a valid certificate. Otherwise, set [`verify_tls`](#7-upload-the-website-files).
-4. Run the commands from [Testing](#testing).
+1. In the folder of the repository, run as root:
 
-Records with IMAP port 143 or POP3 port 110 now work with Outlook too, but direct TLS on 993 and 995 is recommended.
+```bash
+git pull
+php install.php --website=/var/www/autoconfig.example.com/web
+```
+
+If you do not have the repository yet, get it as in [step 1](#1-install-the-ispconfig-module).
+
+2. If the installer says that your `.htaccess` was not replaced, compare it with [`website/htaccess`](website/htaccess).
+3. When you upgrade from a version older than 1.4.0: if `remote_uri` in `config.php` points to another server or uses a public host name, that name must have a valid certificate. Otherwise, set [`verify_tls`](#7-install-the-website-files).
+4. Log out of ISPConfig and log in again, and run the commands from [Testing](#testing).
+
+**Going back:** the installer saves the previous files in `/var/backups` and prints the name of the archive. This restores them:
+
+```bash
+tar -C / -xzpf /var/backups/ispconfig-automail-20261229-120000.tgz
+```
+
+The archive contains `config.php` with the password, so only root can read it. Delete old archives when you do not need them any more.
 
 Installing the original package again would remove the fixes.
 
@@ -352,15 +417,15 @@ rm -r /usr/local/ispconfig/interface/web/automail
 rm /usr/local/ispconfig/interface/lib/classes/remote.d/automail.inc.php
 ```
 
-4. Drop the table `mail_config` from the ISPConfig database. This deletes the Automail settings:
+4. Drop the tables from the ISPConfig database. This deletes the Automail settings:
 
 ```sql
-DROP TABLE mail_config;
+DROP TABLE mail_config, automail_domain;
 ```
 
 ## Known limitations
 
-- There is one set of settings per mail server. All domains on that server get the same answer.
+- The module does not manage certificates for the server names of single domains.
 - STARTTLS for IMAP and POP3 in Outlook follows the [Microsoft specification](https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxdscli/38864ab9-2b31-4b6e-ba28-7844e22e17f6), but it has not been tested with Outlook itself.
 - Most translations have not been checked by native speakers. Corrections are welcome.
 
@@ -370,16 +435,16 @@ DROP TABLE mail_config;
 |---|---|
 | `install.php` | installs the ISPConfig module and creates the table |
 | `interface/` | the ISPConfig module and the remote API functions |
-| `sql/automail_db.sql` | definition of the table `mail_config` |
+| `sql/automail_db.sql` | definition of the database tables |
 | `website/` | the website that answers the mail clients |
 | `website/config.php` | access to the remote API (example values) |
-| `tests/` | tests of the website |
+| `tests/` | tests of the website and of the DNS check |
 
 The first commit is the unmodified original package, so `git log -p` shows every change to the code.
 
 ## Development
 
-The tests start the website with a stand-in for the ISPConfig remote API, so they do not need ISPConfig. They need Linux and the PHP extensions `soap`, `dom` and `openssl`:
+The tests start the website with a stand-in for the ISPConfig remote API, and the DNS check with a small DNS server, so they do not need ISPConfig or the internet. They need Linux and the PHP extensions `soap`, `dom` and `openssl`:
 
 ```bash
 php tests/run.php

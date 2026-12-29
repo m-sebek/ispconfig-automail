@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.5.0 (2026-12-29)
+
+### Added
+
+- **Settings for single domains.** A domain can have its own server names, ports, encryption and display name. Empty fields use the settings of the mail server.
+- **DNS status.** A page in the module shows for each mail domain whether the records for mail delivery, Thunderbird and Outlook are correct. It asks the public name servers of the domain.
+- **`install.php --website=FOLDER`** installs or updates the files of the website too. It keeps `config.php`, `index.html` and a changed `.htaccess`, and refuses a folder with a different website.
+- **`install.php` saves the previous files** in `/var/backups` before it changes anything.
+- The menu of the module has links to all its pages.
+
+### Fixed
+
+- **Sessions of the remote API are closed** after each request. Before, every request left a session open for 30 minutes.
+- **`.htaccess` works without the Apache module `access_compat`.** Before, the whole website answered with HTTP 500 on servers without this old module.
+
+The ideas for the domain settings and the DNS status come from the [edition by nunolu](https://github.com/nunolu/ispconfig-automail). The code is our own.
+
 ## 1.4.0 (2026-12-29)
 
 ### Fixed: website
