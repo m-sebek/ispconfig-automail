@@ -140,6 +140,7 @@ class autoconfig {
 
         try {
             $session_id = $remote->login($this->conf['remote_user'], $this->conf['remote_password']);
+            $this->logoutAtEnd($remote, $session_id);
             $this->writeToLogFile( 'Session-ID for remote user: '.$session_id );
             $data = $remote->automail_get($session_id, $domain);
            	$this->writeToLogFile("\n\nautomail settings:\n");
@@ -151,6 +152,18 @@ class autoconfig {
         }
 
         return $data;
+    }
+
+    // Closes the API session after the answer is sent, so that the mail client does not wait for it.
+    private function logoutAtEnd($remote, $session_id) {
+        register_shutdown_function(function() use ($remote, $session_id) {
+            if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+            try {
+                $remote->logout($session_id);
+            } catch (SoapFault $e) {
+                error_log('Automail: the logout from the ISPConfig remote API failed: ' . $e->getMessage());
+            }
+        });
     }
 
     // The certificate of ISPConfig is not issued for localhost, so it is not checked there by default.

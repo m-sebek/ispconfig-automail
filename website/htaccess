@@ -5,6 +5,6 @@ RewriteRule Autodiscover\.xml$ /index.php [L]
 RewriteRule config-v1\.1\.xml$ /index.php [L]
 </IfModule>
 <Files config.php>
-Deny from All
+Require all denied
 </Files>
 
