@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'DNSの状態';
+$wb['dns_note_txt'] = 'レコードは各ドメインの公開ネームサーバーから読み取られます。';
+$wb['dns_records_txt'] = 'すべてのメールドメインに次のレコードが必要です:';
+$wb['check_again_txt'] = '再確認';
+$wb['domain_txt'] = 'ドメイン';
+$wb['mx_txt'] = 'メール配送 (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = '検出';
+$wb['state_missing_txt'] = 'なし';
+$wb['state_other_txt'] = '別の場所を指しています:';
+$wb['state_unknown_txt'] = '応答なし';
+?>

@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'Estado del DNS';
+$wb['dns_note_txt'] = 'Los registros se leen de los servidores de nombres públicos de cada dominio.';
+$wb['dns_records_txt'] = 'Cada dominio de correo debería tener estos registros:';
+$wb['check_again_txt'] = 'Comprobar de nuevo';
+$wb['domain_txt'] = 'Dominio';
+$wb['mx_txt'] = 'Entrega de correo (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Encontrado';
+$wb['state_missing_txt'] = 'Falta';
+$wb['state_other_txt'] = 'Lleva a otro lugar:';
+$wb['state_unknown_txt'] = 'Sin respuesta';
+?>

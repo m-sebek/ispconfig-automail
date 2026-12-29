@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'Starea DNS';
+$wb['dns_note_txt'] = 'Înregistrările sunt citite de pe serverele de nume publice ale fiecărui domeniu.';
+$wb['dns_records_txt'] = 'Fiecare domeniu de e-mail ar trebui să aibă aceste înregistrări:';
+$wb['check_again_txt'] = 'Verifică din nou';
+$wb['domain_txt'] = 'Domeniu';
+$wb['mx_txt'] = 'Livrarea e-mailului (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Găsit';
+$wb['state_missing_txt'] = 'Lipsește';
+$wb['state_other_txt'] = 'Duce în altă parte:';
+$wb['state_unknown_txt'] = 'Niciun răspuns';
+?>

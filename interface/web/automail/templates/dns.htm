@@ -1,0 +1,72 @@
+<div class='page-header'><h1>{tmpl_var name='dns_head_txt'}</h1></div>
+<p>{tmpl_var name='dns_note_txt'}</p>
+<tmpl_if name="autoconfig_name">
+<p>{tmpl_var name='dns_records_txt'}</p>
+<pre>autoconfig          CNAME  {tmpl_var name='autoconfig_name'}.
+_autodiscover._tcp  SRV    0 0 443 {tmpl_var name='autodiscover_name'}.</pre>
+</tmpl_if>
+<p><button class="btn btn-default" type="button" data-load-content="automail/dns.php">{tmpl_var name='check_again_txt'}</button> <span id="automail_dns_count"></span></p>
+<div class="table-wrapper marginTop15"><table class="table" id="automail_dns" data-unknown="{tmpl_var name='state_unknown_txt'}">
+	<thead class="dark form-group-sm">
+		<tr>
+			<th>{tmpl_var name='domain_txt'}</th>
+			<th>{tmpl_var name='mx_txt'}</th>
+			<th>Thunderbird</th>
+			<th>Outlook</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tmpl_loop name="domains">
+			<tr data-domain-id="{tmpl_var name='domain_id'}">
+				<td>{tmpl_var name='domain'}</td>
+				<td data-check="mx">…</td>
+				<td data-check="autoconfig">…</td>
+				<td data-check="autodiscover">…</td>
+			</tr>
+		</tmpl_loop>
+	</tbody>
+</table></div>
+<script type="text/javascript">
+(function() {
+	var table = document.getElementById('automail_dns');
+	var rows = Array.prototype.slice.call(table.querySelectorAll('tr[data-domain-id]'));
+	var total = rows.length, good = 0, done = 0;
+	var classes = {ok: 'text-success', found: 'text-success', missing: 'text-danger', other: 'text-warning', unknown: 'text-muted'};
+
+	// The texts come from DNS records, so they are never used as HTML
+	function show(row, results) {
+		var all_good = true;
+		Array.prototype.forEach.call(row.querySelectorAll('td[data-check]'), function(cell) {
+			var result = results[cell.getAttribute('data-check')] || {state: 'unknown', label: table.getAttribute('data-unknown'), text: ''};
+			var label = document.createElement('strong');
+			label.className = classes[result.state];
+			label.textContent = result.label;
+			cell.textContent = '';
+			cell.appendChild(label);
+			if(result.text && result.state != 'ok') {
+				var target = document.createElement('div');
+				target.textContent = result.text;
+				target.style.whiteSpace = 'normal';
+				target.style.wordBreak = 'break-word';
+				cell.appendChild(target);
+			}
+			cell.title = result.text;
+			if(result.state != 'ok' && result.state != 'found') all_good = false;
+		});
+		done++;
+		if(all_good) good++;
+		if(done == total) document.getElementById('automail_dns_count').textContent = good + ' / ' + total + ' OK';
+	}
+
+	function next() {
+		var row = rows.shift();
+		// Stops when another page was opened meanwhile
+		if(!row || !document.body.contains(table)) return;
+		jQuery.ajax({url: 'automail/dns.php', data: {domain_id: row.getAttribute('data-domain-id')}, dataType: 'json', global: false})
+			.done(function(results) { show(row, results); })
+			.fail(function() { show(row, {}); })
+			.always(next);
+	}
+	for(var i = 0; i < 4; i++) next();
+})();
+</script>

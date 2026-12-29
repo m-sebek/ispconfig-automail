@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'Estat del DNS';
+$wb['dns_note_txt'] = 'Els registres es llegeixen dels servidors de noms públics de cada domini.';
+$wb['dns_records_txt'] = 'Cada domini de correu hauria de tenir aquests registres:';
+$wb['check_again_txt'] = 'Torna a comprovar';
+$wb['domain_txt'] = 'Domini';
+$wb['mx_txt'] = 'Lliurament de correu (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Trobat';
+$wb['state_missing_txt'] = 'Falta';
+$wb['state_other_txt'] = 'Porta a un altre lloc:';
+$wb['state_unknown_txt'] = 'Sense resposta';
+?>

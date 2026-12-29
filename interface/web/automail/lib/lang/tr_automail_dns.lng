@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'DNS durumu';
+$wb['dns_note_txt'] = 'Kayıtlar her alan adının genel ad sunucularından okunur.';
+$wb['dns_records_txt'] = 'Her e-posta alan adında şu kayıtlar bulunmalıdır:';
+$wb['check_again_txt'] = 'Yeniden denetle';
+$wb['domain_txt'] = 'Alan adı';
+$wb['mx_txt'] = 'E-posta teslimi (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Bulundu';
+$wb['state_missing_txt'] = 'Eksik';
+$wb['state_other_txt'] = 'Başka yere yönleniyor:';
+$wb['state_unknown_txt'] = 'Yanıt yok';
+?>

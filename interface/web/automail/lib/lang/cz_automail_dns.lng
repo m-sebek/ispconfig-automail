@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'Stav DNS';
+$wb['dns_note_txt'] = 'Záznamy se čtou z veřejných jmenných serverů každé domény.';
+$wb['dns_records_txt'] = 'Každá poštovní doména by měla mít tyto záznamy:';
+$wb['check_again_txt'] = 'Zkontrolovat znovu';
+$wb['domain_txt'] = 'Doména';
+$wb['mx_txt'] = 'Doručování pošty (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Nalezeno';
+$wb['state_missing_txt'] = 'Chybí';
+$wb['state_other_txt'] = 'Směřuje jinam:';
+$wb['state_unknown_txt'] = 'Bez odpovědi';
+?>

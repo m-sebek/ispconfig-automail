@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'DNS-állapot';
+$wb['dns_note_txt'] = 'A rekordok az egyes domainek nyilvános névszervereiről származnak.';
+$wb['dns_records_txt'] = 'Minden levelezési domainnek szüksége van ezekre a rekordokra:';
+$wb['check_again_txt'] = 'Újraellenőrzés';
+$wb['domain_txt'] = 'Domain';
+$wb['mx_txt'] = 'Levélkézbesítés (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Megtalálva';
+$wb['state_missing_txt'] = 'Hiányzik';
+$wb['state_other_txt'] = 'Máshová mutat:';
+$wb['state_unknown_txt'] = 'Nincs válasz';
+?>

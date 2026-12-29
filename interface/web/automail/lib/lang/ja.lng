@@ -1,0 +1,5 @@
+<?php
+$wb['Mail servers'] = 'メールサーバー';
+$wb['Domain settings'] = 'ドメイン設定';
+$wb['DNS status'] = 'DNSの状態';
+?>

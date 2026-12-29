@@ -1,0 +1,5 @@
+<?php
+$wb['Mail servers'] = 'Sähköpostipalvelimet';
+$wb['Domain settings'] = 'Verkkotunnusten asetukset';
+$wb['DNS status'] = 'DNS-tila';
+?>

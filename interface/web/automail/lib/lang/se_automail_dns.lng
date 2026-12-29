@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'DNS-status';
+$wb['dns_note_txt'] = 'Posterna läses från varje domäns offentliga namnservrar.';
+$wb['dns_records_txt'] = 'Alla e-postdomäner bör ha dessa poster:';
+$wb['check_again_txt'] = 'Kontrollera igen';
+$wb['domain_txt'] = 'Domän';
+$wb['mx_txt'] = 'E-postleverans (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Hittad';
+$wb['state_missing_txt'] = 'Saknas';
+$wb['state_other_txt'] = 'Pekar någon annanstans:';
+$wb['state_unknown_txt'] = 'Inget svar';
+?>

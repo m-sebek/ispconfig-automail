@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'DNS-tila';
+$wb['dns_note_txt'] = 'Tietueet luetaan kunkin verkkotunnuksen julkisilta nimipalvelimilta.';
+$wb['dns_records_txt'] = 'Jokaisella sähköpostin verkkotunnuksella tulisi olla nämä tietueet:';
+$wb['check_again_txt'] = 'Tarkista uudelleen';
+$wb['domain_txt'] = 'Verkkotunnus';
+$wb['mx_txt'] = 'Postin toimitus (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Löytyi';
+$wb['state_missing_txt'] = 'Puuttuu';
+$wb['state_other_txt'] = 'Osoittaa muualle:';
+$wb['state_unknown_txt'] = 'Ei vastausta';
+?>

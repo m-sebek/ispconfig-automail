@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'Состояние DNS';
+$wb['dns_note_txt'] = 'Записи читаются с публичных серверов имён каждого домена.';
+$wb['dns_records_txt'] = 'У каждого почтового домена должны быть эти записи:';
+$wb['check_again_txt'] = 'Проверить снова';
+$wb['domain_txt'] = 'Домен';
+$wb['mx_txt'] = 'Доставка почты (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Найдено';
+$wb['state_missing_txt'] = 'Отсутствует';
+$wb['state_other_txt'] = 'Ведёт в другое место:';
+$wb['state_unknown_txt'] = 'Нет ответа';
+?>

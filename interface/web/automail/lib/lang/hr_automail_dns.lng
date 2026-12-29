@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'Stanje DNS-a';
+$wb['dns_note_txt'] = 'Zapisi se čitaju s javnih poslužitelja imena svake domene.';
+$wb['dns_records_txt'] = 'Svaka domena e-pošte trebala bi imati ove zapise:';
+$wb['check_again_txt'] = 'Provjeri ponovno';
+$wb['domain_txt'] = 'Domena';
+$wb['mx_txt'] = 'Dostava e-pošte (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Pronađeno';
+$wb['state_missing_txt'] = 'Nedostaje';
+$wb['state_other_txt'] = 'Vodi drugamo:';
+$wb['state_unknown_txt'] = 'Nema odgovora';
+?>

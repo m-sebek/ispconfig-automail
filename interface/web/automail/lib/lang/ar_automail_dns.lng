@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'حالة DNS';
+$wb['dns_note_txt'] = 'تُقرأ السجلات من خوادم الأسماء العامة لكل نطاق.';
+$wb['dns_records_txt'] = 'ينبغي أن يحتوي كل نطاق بريد على هذه السجلات:';
+$wb['check_again_txt'] = 'إعادة الفحص';
+$wb['domain_txt'] = 'النطاق';
+$wb['mx_txt'] = 'تسليم البريد (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'موجود';
+$wb['state_missing_txt'] = 'مفقود';
+$wb['state_other_txt'] = 'يشير إلى مكان آخر:';
+$wb['state_unknown_txt'] = 'لا يوجد رد';
+?>

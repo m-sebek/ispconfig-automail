@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'DNS-status';
+$wb['dns_note_txt'] = 'Posterne læses fra hvert domænes offentlige navneservere.';
+$wb['dns_records_txt'] = 'Alle maildomæner bør have disse poster:';
+$wb['check_again_txt'] = 'Kontrollér igen';
+$wb['domain_txt'] = 'Domæne';
+$wb['mx_txt'] = 'Mailudlevering (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Fundet';
+$wb['state_missing_txt'] = 'Mangler';
+$wb['state_other_txt'] = 'Peger et andet sted hen:';
+$wb['state_unknown_txt'] = 'Intet svar';
+?>

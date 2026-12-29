@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'DNS 状态';
+$wb['dns_note_txt'] = '记录从每个域名的公共名称服务器读取。';
+$wb['dns_records_txt'] = '每个邮件域名都应有以下记录：';
+$wb['check_again_txt'] = '重新检查';
+$wb['domain_txt'] = '域名';
+$wb['mx_txt'] = '邮件投递 (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = '已找到';
+$wb['state_missing_txt'] = '缺失';
+$wb['state_other_txt'] = '指向其他位置：';
+$wb['state_unknown_txt'] = '无响应';
+?>

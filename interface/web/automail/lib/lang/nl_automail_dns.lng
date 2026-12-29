@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'DNS-status';
+$wb['dns_note_txt'] = 'De records worden van de openbare naamservers van elk domein gelezen.';
+$wb['dns_records_txt'] = 'Elk maildomein zou deze records moeten hebben:';
+$wb['check_again_txt'] = 'Opnieuw controleren';
+$wb['domain_txt'] = 'Domein';
+$wb['mx_txt'] = 'Mailbezorging (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Gevonden';
+$wb['state_missing_txt'] = 'Ontbreekt';
+$wb['state_other_txt'] = 'Wijst ergens anders heen:';
+$wb['state_unknown_txt'] = 'Geen antwoord';
+?>

@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'Κατάσταση DNS';
+$wb['dns_note_txt'] = 'Οι εγγραφές διαβάζονται από τους δημόσιους διακομιστές ονομάτων κάθε τομέα.';
+$wb['dns_records_txt'] = 'Κάθε τομέας αλληλογραφίας πρέπει να έχει αυτές τις εγγραφές:';
+$wb['check_again_txt'] = 'Νέος έλεγχος';
+$wb['domain_txt'] = 'Τομέας';
+$wb['mx_txt'] = 'Παράδοση αλληλογραφίας (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Βρέθηκε';
+$wb['state_missing_txt'] = 'Λείπει';
+$wb['state_other_txt'] = 'Οδηγεί αλλού:';
+$wb['state_unknown_txt'] = 'Καμία απάντηση';
+?>

@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'Status DNS';
+$wb['dns_note_txt'] = 'Catatan dibaca dari server nama publik setiap domain.';
+$wb['dns_records_txt'] = 'Setiap domain email sebaiknya memiliki catatan ini:';
+$wb['check_again_txt'] = 'Periksa lagi';
+$wb['domain_txt'] = 'Domain';
+$wb['mx_txt'] = 'Pengiriman email (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Ditemukan';
+$wb['state_missing_txt'] = 'Tidak ada';
+$wb['state_other_txt'] = 'Mengarah ke tempat lain:';
+$wb['state_unknown_txt'] = 'Tidak ada jawaban';
+?>

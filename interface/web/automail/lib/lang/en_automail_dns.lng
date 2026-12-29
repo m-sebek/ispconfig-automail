@@ -1,0 +1,13 @@
+<?php
+$wb['dns_head_txt'] = 'DNS status';
+$wb['dns_note_txt'] = 'The records are read from the public name servers of each domain.';
+$wb['dns_records_txt'] = 'Every mail domain should have these records:';
+$wb['check_again_txt'] = 'Check again';
+$wb['domain_txt'] = 'Domain';
+$wb['mx_txt'] = 'Mail delivery (MX)';
+$wb['state_ok_txt'] = 'OK';
+$wb['state_found_txt'] = 'Found';
+$wb['state_missing_txt'] = 'Missing';
+$wb['state_other_txt'] = 'Leads elsewhere:';
+$wb['state_unknown_txt'] = 'No answer';
+?>

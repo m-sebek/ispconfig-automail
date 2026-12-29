@@ -1,0 +1,5 @@
+<?php
+$wb['Mail servers'] = 'Levelezőszerverek';
+$wb['Domain settings'] = 'Domainbeállítások';
+$wb['DNS status'] = 'DNS-állapot';
+?>
